@@ -1,0 +1,16 @@
+:root { color-scheme: dark; font-family: 'Consolas', 'Cascadia Mono', monospace; color: #dedede; background: #0b0b0b; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+.terminal { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.terminal-status { padding: 10px 16px; color: #aaa; font: 12px/1.5 system-ui, sans-serif; border-bottom: 1px solid #292929; }
+#output { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 16px; font: 13px/1.4 'Consolas', 'Cascadia Mono', monospace; tab-size: 4; scrollbar-color: #444 #111; }
+#output:focus-visible { outline: 1px solid #aaa; outline-offset: -2px; }
+form { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid #343434; background: #151515; }
+label { color: #aaa; }
+input { flex: 1; min-width: 0; color: #f1f1f1; background: transparent; border: 0; padding: 7px 0; font: inherit; font-size: 16px; }
+input:focus { outline: none; }
+form:focus-within { box-shadow: inset 0 2px 0 #777; }
+button { border: 1px solid #444; border-radius: 5px; padding: 7px 12px; background: #252525; color: #eee; cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible { outline: 2px solid #ccc; outline-offset: 2px; }
+@media (max-width: 600px) { #output { font-size: 11px; padding: 12px; } form { padding: 10px 12px; } }

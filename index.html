@@ -3,382 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ervin Owusu — Computer Science student at Rensselaer Polytechnic Institute with experience in embedded flight software, research, QA, MediaWiki, and UI/UX design.">
+    <meta name="theme-color" content="#050505">
     <title>Ervin Owusu | Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="woodland-demo.css">
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="header-content">
-                <div class="header-left">
-                    <h1 class="logo">Ervin Owusu</h1>
-                    <p class="tagline">Computer Science @ RPI • Research • Systems • UI/UX</p>
-                </div>
-                <nav class="nav">
-                    <a href="#about">About</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#experience">Experience</a>
-                    <a href="#contact">Contact</a>
-                </nav>
-            </div>
+    <header class="site-header" id="top">
+        <div class="shell header-inner">
+            <a class="brand" href="#top">
+                <strong>Ervin Owusu</strong>
+                <span>Computer Science @ RPI • Research • Systems • UI/UX</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+                <span></span><span></span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </nav>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="main">
-        <div class="container">
-            <!-- About Section -->
-            <section id="about" class="section">
-                <div class="collapsible-box">
-                    <button class="collapsible-header" aria-expanded="true">
-                        <h2>About</h2>
-                        <span class="toggle-icon">−</span>
-                    </button>
-                    <div class="collapsible-content open">
-                        <div class="about-grid">
-                            <div class="about-text">
-                                <p class="intro">
-                                    Computer Science major with a minor in Cognitive Science at <strong>Rensselaer Polytechnic Institute</strong> (Expected 2027). I’m focused on building reliable systems and clear interfaces—especially where engineering and human behavior overlap.
-                                </p>
-                                <p>
-                                    I do hands-on technical work across research, web infrastructure, and product/UI iteration. I’m the founder and sole developer/designer of the <strong>PARKOUR Reborn Wiki</strong>, where I built and migrated a self-hosted MediaWiki and run ongoing backend + content governance.
-                                </p>
-                                <p>
-                                    I also collaborate with game teams as a QA tester and UI/UX designer—shipping UI concepts and performing regression testing for high-traffic titles with millions of visits and large concurrent player peaks.
-                                </p>
-                            </div>
-                            <div class="about-details">
-                                <div class="detail-group">
-                                    <h3>Education</h3>
-                                    <div class="detail-item">
-                                        <strong>Rensselaer Polytechnic Institute</strong>
-                                        <span>B.S. Computer Science • Minor in Cognitive Science • Expected 2027</span>
-                                    </div>
-                                </div>
-                                <div class="detail-group">
-                                    <h3>Relevant Coursework</h3>
-                                    <div class="tags">
-                                        <span>Data Structures</span>
-                                        <span>Intro to Algorithms</span>
-                                        <span>Principles of Software</span>
-                                        <span>Computer Organizations</span>
-                                        <span>Linear Algebra</span>
-                                        <span>Social Computing</span>
-                                        <span>Intro to Cognitive Science</span>
-                                        <span>Behavioral Neuroscience</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="research-box">
-                            <h3>Research</h3>
-                            <p>
-                                Undergraduate researcher in Carnegie Labs under PI Jacquelyn H. Berry, PhD. Contributing to the Anti-Saccade Population Study (eye-movement control and inhibitory attention) and managing high-fidelity data collection with Tobii Pro and GameChanger Research—monitoring participants in real time to protect experimental integrity.
-                            </p>
-                        </div>
-                    </div>
+    <main class="shell">
+        <section class="intro" id="about">
+            <div class="intro-main">
+                <p class="eyebrow">Computer Science • Rensselaer Polytechnic Institute • Class of 2027</p>
+                <h1>Ervin Owusu</h1>
+                <p class="intro-copy">Computer Science major with a minor in Cognitive Science at <strong>Rensselaer Polytechnic Institute</strong> (Class of 2027). Experienced in C/C++, Python, Java, and web development, including developing embedded flight software within NASA's core Flight System (cFS) framework. Interested in problem-solving, software development, and user-focused design.</p>
+                <p class="intro-copy secondary">My work includes embedded flight software, programming, research, web infrastructure, game QA, and UI/UX design.</p>
+                <div class="link-row">
+                    <a class="primary-link" href="mailto:ejowusu486@gmail.com">ejowusu486@gmail.com</a>
+                    <a href="https://www.linkedin.com/in/ervin-owusu-8a146b284/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                    <a href="https://github.com/ErvinOwusu" target="_blank" rel="noreferrer">GitHub ↗</a>
                 </div>
-            </section>
+            </div>
 
-            <!-- Projects Section -->
-            <section id="projects" class="section">
-                <div class="collapsible-box">
-                    <button class="collapsible-header" aria-expanded="false">
-                        <h2>Projects and Technical</h2>
-                        <span class="toggle-icon">+</span>
-                    </button>
-                    <div class="collapsible-content">
-                        <div class="projects-list">
-
-                            <div class="project-item">
-                                <div class="project-header">
-                                    <h3>Site Developer, Administrator, and Director</h3>
-                                    <div class="project-tags">
-                                        <span>Project Management</span>
-                                        <span>Content Strategy</span>
-                                        <span>Full Stack</span>
-                                    </div>
-                                </div>
-                                <ul class="project-bullets">
-                                    <li>Created and run a large-scale video game encyclopedia, overseeing site structure, policy, and documentation standards.</li>
-                                    <li>Coordinate contributors, enforce editorial guidelines, and manage content across 60+ pages.</li>
-                                    <li>Planned and executed a full migration from Fandom to independent MediaWiki hosting, preserving structure and revision history.</li>
-                                    <li>Technologies: MediaWiki, Wikitext, HTML, CSS.</li>
-                                </ul>
-                                <div class="project-links">
-                                    <a href="https://parkourreborn.wiki/" target="_blank">Visit Wiki →</a>
-                                </div>
-                            </div>
-
-                            <div class="project-item">
-                                <div class="project-header">
-                                    <h3>3D Theater Experience</h3>
-                                    <div class="project-tags">
-                                        <span>Three.js</span>
-                                        <span>Blender</span>
-                                        <span>WebGL</span>
-                                    </div>
-                                </div>
-                                <p>An interactive 3D web experience built with Three.js and custom Blender models. Features a theatrical presentation with animated searchlights, dynamic overlays, and GLTF model loading.</p>
-                                <div class="project-links">
-                                    <a href="https://ervinowusu.github.io/three-js-project/" target="_blank">Live Demo →</a>
-                                    <a href="https://github.com/ErvinOwusu/three-js-project" target="_blank">GitHub →</a>
-                                </div>
-                            </div>
-
-
-                            <div class="project-item">
-                                <div class="project-header">
-                                    <h3>Data Structures Projects</h3>
-                                    <div class="project-tags">
-                                        <span>C++</span>
-                                        <span>Algorithms</span>
-                                        <span>Academic</span>
-                                    </div>
-                                </div>
-                                <p>A collection of a few projects from RPI's Data Structures course, implementing various algorithms and data structures with a focus on efficiency and clean code practices.</p>
-                                <div class="project-links">
-                                    <a href="https://github.com/ErvinOwusu/Data-Structures-Projects" target="_blank">GitHub →</a>
-                                </div>
-                            </div>
-
-                            <div class="project-item">
-                                <div class="project-header">
-                                    <h3>Course Catalog & Tools Suite</h3>
-                                    <div class="project-tags">
-                                        <span>Java</span>
-                                        <span>OOP</span>
-                                        <span>AP CS A</span>
-                                    </div>
-                                </div>
-                                <p>End of year project for AP Computer Science featuring a school course catalog, customizable schedule builder, and interactive study tool with flashcard functionality.</p>
-                                <div class="project-links">
-                                    <a href="https://github.com/APCSA2122/EndOfYearProject" target="_blank">GitHub →</a>
-                                </div>
-                            </div>
-
-                            <div class="project-item">
-                                <div class="project-header">
-                                    <h3>Woodland Metal Works</h3>
-                                    <div class="project-tags">
-                                        <span>HTML</span>
-                                        <span>CSS</span>
-                                        <span>JavaScript</span>
-                                    </div>
-                                </div>
-                                <p>A multi-page business website created during high school for a local metal works company. Led development of the site including homepage, product catalog, about page, FAQ, and contact forms.</p>
-                                <div class="project-links">
-                                    <a href="https://ervinowusu.github.io/WMW/" target="_blank">Live Site →</a>
-                                    <a href="https://github.com/ErvinOwusu/WMW" target="_blank">GitHub →</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            <aside class="education-summary compact-card">
+                <div class="card-heading">
+                    <h2>Education</h2>
+                    <span>Aug. 2023 — May 2027</span>
                 </div>
-            </section>
-
-            <!-- Skills Section -->
-            <section id="skills" class="section">
-                <div class="collapsible-box">
-                    <button class="collapsible-header" aria-expanded="false">
-                        <h2>Skills & Technologies</h2>
-                        <span class="toggle-icon">+</span>
-                    </button>
-                    <div class="collapsible-content">
-                        <div class="skills-grid">
-                            <div class="skill-group">
-                                <h3>Programming Languages</h3>
-                                <div class="skill-list">
-                                    <div class="skill-item">
-                                        <span>Python</span>
-                                        <div class="skill-level" style="--level: 95%"></div>
-                                    </div>
-                                    <div class="skill-item">
-                                        <span>Java</span>
-                                        <div class="skill-level" style="--level: 95%"></div>
-                                    </div>
-                                    <div class="skill-item">
-                                        <span>C++</span>
-                                        <div class="skill-level" style="--level: 70%"></div>
-                                    </div>
-                                    <div class="skill-item">
-                                        <span>SQL (Basics)</span>
-                                        <div class="skill-level" style="--level: 35%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="skill-group">
-                                <h3>Web Development</h3>
-                                <div class="skill-list">
-                                    <div class="skill-item">
-                                        <span>HTML/CSS</span>
-                                        <div class="skill-level" style="--level: 99%"></div>
-                                    </div>
-                                    <div class="skill-item">
-                                        <span>JavaScript</span>
-                                        <div class="skill-level" style="--level: 55%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="skill-group">
-                                <h3>Tools & Platforms</h3>
-                                <div class="tags">
-                                    <span>Git</span>
-                                    <span>VS Code</span>
-                                    <span>MediaWiki</span>
-                                    <span>Obsidian (Markdown)</span>
-                                    <span>Microsoft Office</span>
-                                </div>
-                            </div>
-                            <div class="skill-group">
-                                <h3>Design, Research & QA</h3>
-                                <div class="tags">
-                                    <span>UI/UX Concepts</span>
-                                    <span>Photoshop</span>
-                                    <span>Blender</span>
-                                    <span>Figma/Canva (Concepts)</span>
-                                    <span>Tobii Pro</span>
-                                    <span>GameChanger Research</span>
-                                    <span>Regression Testing</span>
-                                    <span>Bug Tracking</span>
-                                    <span>Technical Documentation</span>
-                                </div>
-                            </div>
-                            <div class="skill-group">
-                                <h3>Collaboration</h3>
-                                <div class="tags">
-                                    <span>Technical Consulting</span>
-                                    <span>Cross-functional Collaboration</span>
-                                    <span>Procedural Thinking</span>
-                                    <span>Rapid Adaptability</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <strong>Rensselaer Polytechnic Institute</strong>
+                <p>B.S. Computer Science • Minor in Cognitive Science</p>
+                <p class="muted">Troy, NY</p>
+                <div class="divider"></div>
+                <h3>Relevant Coursework</h3>
+                <div class="chips small-chips">
+                    <span>Programming Languages</span><span>Database Systems</span><span>Software Design &amp; Documentation</span><span>Data Structures</span><span>Intro to Algorithms</span><span>Principles of Software</span><span>Computer Organization</span><span>Linear Algebra</span><span>Social Computing</span><span>Intro to Cognitive Science</span><span>Behavioral Neuroscience</span>
                 </div>
-            </section>
+            </aside>
+        </section>
 
-            <!-- Experience Section -->
-            <section id="experience" class="section">
-                <div class="collapsible-box">
-                    <button class="collapsible-header" aria-expanded="false">
-                        <h2>Experience</h2>
-                        <span class="toggle-icon">+</span>
-                    </button>
-                    <div class="collapsible-content">
-                        <div class="experience-section">
-                            <div class="experience-section-header">
-                                <h3>Technical Experience</h3>
-                                <p>Research, infrastructure, and product/UI work with measurable scale.</p>
-                            </div>
-                            <div class="experience-list">
-                            <div class="experience-item">
-                                <div class="exp-header">
-                                    <h3>Undergraduate Researcher</h3>
-                                    <span class="exp-date">Mar 2026 – Present</span>
-                                </div>
-                                <p class="exp-company">Carnegie Labs, RPI</p>
-                                <p>Anti-Saccade Population Study under PI Jacquelyn H. Berry, PhD. Manage Tobii Pro + GameChanger Research data collection and perform real-time quality control to prevent procedural deviations that could compromise experimental integrity.</p>
-                            </div>
+        <section class="content-section" id="experience">
+            <details class="section-disclosure" open>
+            <summary class="section-title">
+                <h2>Experience</h2>
+            </summary>
 
-                            <div class="experience-item">
-                                <div class="exp-header">
-                                    <h3>Lead Administrator & Site Director</h3>
-                                    <span class="exp-date">Dec 2022 – Present</span>
-                                </div>
-                                <p class="exp-company">PARKOUR Reborn Wiki</p>
-                                <p>Founder and sole developer/designer. Defined site architecture, editorial policy, and documentation standards; executed a full migration from Fandom to self-hosted MediaWiki while preserving structure and revision history, and manage content governance across 50+ pages.</p>
-                            </div>
-
-                            <div class="experience-item">
-                                <div class="exp-header">
-                                    <h3>QA Tester & UI Designer</h3>
-                                    <span class="exp-date">May 2025 – Present</span>
-                                </div>
-                                <p class="exp-company">A Mongoose Studio (Parkour Reborn)</p>
-                                <p>Conduct QA for a high-traffic title with 27M+ lifetime visits. Perform regression testing for movement/physics updates and identify issues impacting performance and player flow; design UI/HUD concepts for menus, onboarding, and in-game prompts to improve clarity and visual pacing.</p>
-                            </div>
-
-                            <div class="experience-item">
-                                <div class="exp-header">
-                                    <h3>QA Tester & UI/UX Designer</h3>
-                                    <span class="exp-date">Feb 2026 – Present</span>
-                                </div>
-                                <p class="exp-company">AOT Revolution (AOTR)</p>
-                                <p>Iterate UI concepts for player data, guild/regiment management, and skill trees; collaborate with lead developers to solve interface challenges (e.g., cannon countdown system) and deliver clear visual feedback for a community reaching 17,000+ concurrent users. Provide testing, bug documentation, and player-informed design variants.</p>
-                            </div>
-                            </div>
+            <div class="experience-grid">
+                <article class="experience-card experience-wide">
+                    <div class="item-heading">
+                        <div>
+                            <h3>Core Flight System (cFS) Software Intern</h3>
+                            <p class="company">Red Canyon Engineering &amp; Software</p>
                         </div>
-
-                        <div class="experience-section-divider"></div>
-
-                        <div class="experience-section">
-                            <div class="experience-section-header">
-                                <h3>Additional Employment</h3>
-                                <p>Condensed, non-technical roles that demonstrate reliability and work ethic.</p>
-                            </div>
-                            <div class="experience-list">
-                                <div class="experience-item">
-                                    <div class="exp-header">
-                                        <h3>Administrative Assistant (Work Study)</h3>
-                                        <span class="exp-date">2025 – Present</span>
-                                    </div>
-                                    <p class="exp-company">RPI ISE Department</p>
-                                    <p>Support daily operations and event coordination in a professional academic environment.</p>
-                                </div>
-
-                                <div class="experience-item">
-                                    <div class="exp-header">
-                                        <h3>Service & Logistics Roles</h3>
-                                        <span class="exp-date">2020 – 2025</span>
-                                    </div>
-                                    <p class="exp-company">Various Locations</p>
-                                    <p>Back of House (Country Club of Waterbury, 2021–2024), Package Handler (FedEx, Summer 2025), Volunteer Cashier/Runner (Beacon Hose Co. 1, 2020–2023).</p>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="item-meta">June 2026 — Aug. 2026<br><span>Remote / Virtual</span></div>
                     </div>
-                </div>
-            </section>
+                    <ul>
+                        <li>Developed and modified C/C++ embedded flight software components within NASA's core Flight System (cFS) framework on Linux virtual machines.</li>
+                        <li>Maintained synched workspace and dependency consistency across modular repositories using recursive Git submodule procedures.</li>
+                        <li>Implemented custom command function codes, message structures, and payload definitions in application header files for cFE Software Bus communication.</li>
+                        <li>Compiled application binaries using CMake/Make build systems and resolved unit test coverage failures by implementing functional C stubs.</li>
+                        <li>Utilized Python header parsing scripts and ground system GUI tools to translate binary command files and verify real-time telemetry.</li>
+                    </ul>
+                </article>
 
-            <!-- Contact Section -->
-            <section id="contact" class="section">
-                <div class="collapsible-box">
-                    <button class="collapsible-header" aria-expanded="false">
-                        <h2>Contact</h2>
-                        <span class="toggle-icon">+</span>
-                    </button>
-                    <div class="collapsible-content">
-                        <div class="contact-info">
-                            <div class="contact-item">
-                                <strong>Email:</strong>
-                                <a href="mailto:ejowusu486@gmail.com">ejowusu486@gmail.com</a>
-                            </div>
-                            <div class="contact-item">
-                                <strong>Location:</strong>
-                                <span>Seymour, CT / Troy, NY</span>
-                            </div>
-                            <div class="contact-item">
-                                <strong>LinkedIn:</strong>
-                                <a href="https://www.linkedin.com/in/ervin-owusu-8a146b284/" target="_blank">Connect with me</a>
-                            </div>
-                            <div class="contact-item">
-                                <strong>GitHub:</strong>
-                                <a href="https://github.com/ErvinOwusu" target="_blank">View my work</a>
-                            </div>
+                <article class="experience-card">
+                    <div class="item-heading">
+                        <div>
+                            <h3>Undergraduate Research Assistant</h3>
+                            <p class="company">Carnegie Labs, Rensselaer Polytechnic Institute</p>
                         </div>
+                        <div class="item-meta">Mar. 2026 — Present<br><span>Troy, NY</span></div>
                     </div>
-                </div>
-            </section>
-        </div>
+                    <ul>
+                        <li>Contributed to the Anti-Saccade Population Study under PI Jacquelyn H. Berry, PhD, analyzing eye-movement control and inhibitory attention mechanisms.</li>
+                        <li>Managed high-fidelity ocular data collection using Tobii Pro eye-tracking systems and GameChanger Research software across diverse participant samples.</li>
+                        <li>Conducted real-time quality control and behavioral monitoring during experimental trials to identify and mitigate procedural deviations.</li>
+                    </ul>
+                </article>
+
+                <article class="experience-card">
+                    <div class="item-heading">
+                        <div>
+                            <h3>Lead Administrator &amp; Site Director</h3>
+                            <p class="company">PARKOUR Reborn Wiki</p>
+                        </div>
+                        <div class="item-meta">Dec. 2022 — Present<br><span>Remote</span></div>
+                    </div>
+                    <ul>
+                        <li>Developed and maintain an independent video game encyclopedia serving a community platform with over 27M+ lifetime visits.</li>
+                        <li>Executed a complete platform migration from Fandom to an independent MediaWiki infrastructure (Miraheze), preserving full revision histories, media assets, templates, and site configurations.</li>
+                        <li>Manage content governance, editorial guidelines, custom CSS/HTML themes, and technical documentation across 50+ core pages.</li>
+                    </ul>
+                    <div class="item-links"><a href="https://parkourreborn.wiki/" target="_blank" rel="noreferrer">Visit Wiki ↗</a></div>
+                </article>
+            </div>
+
+            <div class="subsection-label">Additional Employment</div>
+            <div class="additional-grid">
+                <article class="additional-card">
+                    <div>
+                        <h3>Administrative Assistant (Work Study)</h3>
+                        <p>RPI ISE Department</p>
+                    </div>
+                    <span>2025 — Present</span>
+                    <p>Support daily operations and event coordination in a professional academic environment.</p>
+                </article>
+                <article class="additional-card">
+                    <div>
+                        <h3>Service &amp; Logistics Roles</h3>
+                        <p>Various Locations</p>
+                    </div>
+                    <span>2020 — 2025</span>
+                    <p>Back of House (Country Club of Waterbury, 2021–2024), Package Handler (FedEx, Summer 2025), Volunteer Cashier/Runner (Beacon Hose Co. 1, 2020–2023).</p>
+                </article>
+            </div>
+            </details>
+        </section>
+
+        <section class="content-section" id="projects">
+            <details class="section-disclosure" open>
+            <summary class="section-title">
+                <h2>Projects &amp; QA Experience</h2>
+            </summary>
+
+            <div class="project-grid">
+                <article class="project-card">
+                    <div class="item-heading compact-heading">
+                        <div><h3>QA Tester &amp; UI/UX Designer</h3><p class="company">AOT Revolution</p></div>
+                        <div class="item-meta">Feb. 2026 — Present</div>
+                    </div>
+                    <ul>
+                        <li>Design UI/UX concepts for player data interfaces, regiment management menus, and interactive skill trees for an online title peaking at 100k+ active users.</li>
+                        <li>Collaborate directly with lead developers to resolve HUD feedback mechanics and perform system regression testing.</li>
+                    </ul>
+                </article>
+
+                <article class="project-card">
+                    <div class="item-heading compact-heading">
+                        <div><h3>QA Tester &amp; UI Designer</h3><p class="company">A Mongoose Studio (PARKOUR Reborn)</p></div>
+                        <div class="item-meta">May 2025 — Present</div>
+                    </div>
+                    <ul>
+                        <li>Perform regression and gameplay quality assurance testing for a video game experiencing 27M+ visits.</li>
+                        <li>Prototype HUD onboarding concepts, menu layouts, and contextual prompts to optimize player visual pacing.</li>
+                    </ul>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-top"><h3>3D Theater Experience</h3><span>Three.js • Blender</span></div>
+                    <p>An interactive 3D web experience built with Three.js and custom Blender models. Features a theatrical presentation with animated searchlights, dynamic overlays, and GLTF model loading.</p>
+                    <div class="item-links"><a href="https://ervinowusu.github.io/three-js-project/" target="_blank" rel="noreferrer">Live Demo ↗</a><a href="https://github.com/ErvinOwusu/three-js-project" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-top"><h3>Data Structures Projects</h3><span>C++ • Algorithms</span></div>
+                    <p>A collection of a few projects from RPI's Data Structures course, implementing various algorithms and data structures with a focus on efficiency and clean code practices.</p>
+                    <div class="item-links"><a href="https://github.com/ErvinOwusu/Data-Structures-Projects" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-top"><h3>Course Catalog &amp; Tools Suite</h3><span>June 2022 • Java • OOP</span></div>
+                    <p>Built an OOP application featuring an interactive course catalog, customizable schedule generator, and flashcard study utility.</p>
+                    <div class="item-links"><a href="https://github.com/ErvinOwusu/Woodland-End-of-Year-Project" target="_blank" rel="noreferrer">GitHub ↗</a><a class="demo-link" href="demos/woodland/index.html" data-woodland-demo aria-haspopup="dialog">Try it</a></div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-top"><h3>Woodland Metal Works</h3><span>HTML • CSS • JavaScript</span></div>
+                    <p>A multi-page business website created during high school for a local metal works company. Led development of the site including homepage, product catalog, about page, FAQ, and contact forms.</p>
+                    <div class="item-links"><a href="https://ervinowusu.github.io/WMW/" target="_blank" rel="noreferrer">Live Site ↗</a><a href="https://github.com/ErvinOwusu/WMW" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+                </article>
+            </div>
+            </details>
+        </section>
+
+        <section class="content-section" id="skills">
+            <details class="section-disclosure" open>
+            <summary class="section-title"><h2>Technical Skills</h2></summary>
+            <div class="skills-grid">
+                <article class="skill-group"><h3>Languages</h3><div class="chips"><span>Java</span><span>Python</span><span>C</span><span>C++</span><span>HTML/CSS</span><span>JavaScript</span></div></article>
+                <article class="skill-group"><h3>Tools &amp; Frameworks</h3><div class="chips"><span>NASA cFS/cFE</span><span>Git</span><span>VS Code</span><span>Linux/Bash</span><span>MediaWiki</span><span>CMake/Make</span><span>Obsidian</span></div></article>
+                <article class="skill-group"><h3>Research &amp; Systems</h3><div class="chips"><span>Tobii Pro Eye-Tracking</span><span>GameChanger Research</span><span>Technical Documentation</span><span>Regression Testing</span><span>QA</span></div></article>
+                <article class="skill-group"><h3>Design &amp; Media</h3><div class="chips"><span>Adobe Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Blender</span><span>UI/UX Prototyping</span></div></article>
+            </div>
+            </details>
+        </section>
+
+        <section class="content-section contact-section" id="contact">
+            <details class="section-disclosure" open>
+            <summary class="section-title"><h2>Contact</h2></summary>
+            <div class="contact-grid">
+                <div><strong>Email</strong><a href="mailto:ejowusu486@gmail.com">ejowusu486@gmail.com</a></div>
+                <div><strong>Phone</strong><a href="tel:+12035848866">203-584-8866</a></div>
+                <div><strong>Location</strong><span>Seymour, CT / Troy, NY</span></div>
+                <div><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/ervin-owusu-8a146b284/" target="_blank" rel="noreferrer">Connect with me ↗</a></div>
+                <div><strong>GitHub</strong><a href="https://github.com/ErvinOwusu" target="_blank" rel="noreferrer">View my work ↗</a></div>
+            </div>
+            </details>
+        </section>
     </main>
 
+    <footer class="site-footer">
+        <div class="shell">© <span id="year">2026</span> Ervin Owusu</div>
+    </footer>
+
+    <dialog class="demo-dialog" id="woodland-demo" aria-labelledby="woodland-title">
+        <div class="demo-toolbar">
+            <h2 id="woodland-title">Course Catalog &amp; Tools Suite</h2>
+            <div class="demo-actions">
+                <button type="button" data-demo-restart>Restart</button>
+                <button type="button" data-demo-close autofocus>Close</button>
+            </div>
+        </div>
+        <div id="woodland-frame"></div>
+    </dialog>
     <script src="script.js"></script>
+    <script src="woodland-demo.js"></script>
 </body>
 </html>
-

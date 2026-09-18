@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Course Catalog &amp; Tools Suite — Terminal</title>
+    <link rel="stylesheet" href="terminal.css">
+    <script src="terminal.js" defer></script>
+</head>
+<body>
+    <main class="terminal">
+        <div class="terminal-status" id="status" role="status">Starting… First launch may take a moment.</div>
+        <pre id="output" tabindex="0" aria-label="Program output"></pre>
+        <form id="input-form" autocomplete="off">
+            <label for="input" aria-label="Program input">&gt;</label>
+            <input id="input" name="input" aria-label="Program input" placeholder="Waiting for the program…" spellcheck="false" autocapitalize="off" maxlength="2000" disabled>
+            <button id="send" type="submit" disabled>Enter</button>
+        </form>
+    </main>
+</body>
+</html>
