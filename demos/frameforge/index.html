@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151719">
+  <meta name="description" content="A local-first screenshot workspace. Frame, organize, and export images for the PARKOUR Reborn Wiki.">
+  <title>FrameForge — Screenshot studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23c5ef73'/%3E%3Cpath d='M11 24V11h13M29 16v13H16' fill='none' stroke='%23151719' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true"><defs>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M4 14V4h10M20 10v10H10"/><path d="M8 8h8v8H8z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 16 6-6 9 11M14 16l3-3 4 4"/><circle cx="16" cy="8" r="1"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5h7l2 3h9v12H3z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 3v7h7"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h10a7 7 0 0 1 7 7v3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></symbol>
+  </defs></svg>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="FrameForge home"><span class="brand-mark"><svg><use href="#i-frame"/></svg></span><span>FrameForge<span class="brand-sub">SCREENSHOT STUDIO</span></span></a>
+    <span class="project-tag">PARKOUR REBORN <span>/</span> WIKI WORKSPACE</span>
+    <div class="top-actions"><span class="local-note"><span class="status-dot"></span> Images stay on your device</span><button id="shortcuts-open" aria-haspopup="dialog" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><span class="shortcuts-label">Shortcuts</span><span class="shortcuts-compact" aria-hidden="true">?</span></button><button id="wiki-open"><svg><use href="#i-code"/></svg>Wiki code</button><button class="primary" id="export-open"><svg><use href="#i-download"/></svg>Export images<span id="export-count" class="count">0</span></button></div>
+  </header>
+  <main class="workspace">
+    <aside class="library">
+      <div class="panel-heading"><h1>Image library <span id="library-count">0</span></h1><button id="import-small" class="icon-button" title="Add images" aria-label="Add images"><svg><use href="#i-plus"/></svg></button></div>
+      <button id="import-button" class="import-zone"><svg><use href="#i-plus"/></svg><strong>Add screenshots</strong><span>Drop files here or browse</span><kbd>Ctrl + V to paste</kbd></button>
+      <input id="file-input" type="file" accept="image/*" multiple hidden>
+      <div class="library-tools"><label class="check-label"><input id="select-all" type="checkbox"> <span id="selection-label">Select all</span></label><button id="rename-open" class="text-button" disabled>Batch rename</button></div>
+      <div class="library-order"><button id="reverse-order" class="full-button" disabled><span id="reverse-order-label">Reverse image order</span><span aria-hidden="true">⇅</span></button></div>
+      <div id="gallery" class="gallery" aria-label="Image library"></div>
+      <div id="library-empty" class="library-empty"><svg><use href="#i-image"/></svg><p>A home for your next set.</p><span>Your screenshots will appear here.</span></div>
+      <div class="library-bottom"><div class="row"><button id="attach-open" title="Attach selected images as extra angles" disabled>Attach angles</button><button id="remove" class="icon-button" title="Remove selected images" aria-label="Remove selected images" disabled><svg><use href="#i-trash"/></svg></button></div><p>Drag cards to reorder · <kbd>Ctrl</kbd> click to select</p></div>
+    </aside>
+    <section class="editor" aria-label="Image editor">
+      <div class="editor-bar"><div><span class="eyebrow">THE WORKBENCH</span><div id="active-title">Your next great shot starts here</div></div><div class="editor-bar-actions"><button class="icon-button" id="undo" title="Undo framing (Ctrl+Z)" aria-label="Undo framing" disabled><svg><use href="#i-undo"/></svg></button><button class="icon-button" id="copy-image" title="Copy formatted image (Ctrl+C)" aria-label="Copy formatted image" disabled><svg><use href="#i-copy"/></svg></button><button class="icon-button" id="grid-toggle" title="Toggle rule-of-thirds guides" aria-label="Toggle guides" aria-pressed="false"><svg><use href="#i-grid"/></svg></button><button class="icon-button" id="crosshair-toggle" title="Toggle center crosshair (preview only)" aria-label="Toggle center crosshair" aria-controls="center-crosshair" aria-pressed="false"><svg><use href="#i-crosshair"/></svg></button><button class="icon-button" id="reset" title="Reset framing" aria-label="Reset framing" disabled><svg><use href="#i-reset"/></svg></button></div></div>
+      <div class="stage" id="stage">
+        <div class="empty-stage" id="empty-stage"><div class="empty-frame"><svg><use href="#i-frame"/></svg><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span></div><span class="eyebrow accent">LESS HUD. MORE WORLD.</span><h2>Give your screenshots<br>some breathing room.</h2><p>Zoom past the interface. Keep the canvas.<br>Get every shot ready for the wiki.</p><button class="primary" id="import-empty"><svg><use href="#i-plus"/></svg>Add your first images</button><button class="sample-button" id="sample">Or explore with a sample <span>↗</span></button></div>
+        <div class="frame-wrap" id="frame-wrap" hidden><div class="canvas-label"><span id="canvas-dimensions">1920 × 1080</span><span>OUTPUT FRAME</span></div><div class="canvas-holder" id="canvas-holder"><canvas id="preview" aria-label="Image preview. Drag to position. Up and Down switch images; Shift with arrow keys nudges the framing." tabindex="0"></canvas><div class="guides" id="guides" hidden><i></i><i></i><i></i><i></i></div><svg class="center-crosshair" id="center-crosshair" viewBox="0 0 24 24" aria-hidden="true" hidden><use class="crosshair-outline" href="#i-crosshair"/><use href="#i-crosshair"/></svg><div class="compare-label" id="compare-label" hidden>ORIGINAL · FIT TO FRAME</div></div><div class="frame-caption"><span><svg><use href="#i-move"/></svg>Drag to position</span><span>Scroll to zoom · ↑ ↓ images · Shift + arrows to nudge</span></div></div>
+        <div class="drop-overlay" id="drop-overlay" hidden><svg><use href="#i-plus"/></svg><h2>Drop your screenshots</h2><p>Add as many as you like.</p></div>
+      </div>
+      <div class="editor-footer"><span id="source-info">PNG, JPEG, WebP, and other browser-supported images</span><div><button id="compare" disabled title="Press and hold to see original framing">Hold to compare</button><span class="footer-pill" id="zoom-badge">FIXED CANVAS</span></div></div>
+    </section>
+    <aside class="inspector">
+      <div class="inspector-heading"><span class="eyebrow">MAKE IT WIKI-READY</span><h2>Frame settings</h2></div>
+      <fieldset id="edit-controls" disabled>
+        <section class="control-section"><div class="section-label"><h3>Output canvas</h3><span id="canvas-ratio">Original</span></div><label class="sr-only" for="canvas-preset">Canvas dimensions</label><select id="canvas-preset"><option value="original">Original resolution</option><option value="1920x1080">Landscape · 1920 × 1080</option><option value="420x600">NPC portrait · 420 × 600</option><option value="1080x1080">Square · 1080 × 1080</option><option value="1080x1920">Portrait · 1080 × 1920</option><option value="custom">Custom dimensions…</option></select><div class="dimension-inputs"><label><span>WIDTH</span><div><input id="output-width" type="number" min="1" max="16384" aria-label="Output width"><span>px</span></div></label><span class="times">×</span><label><span>HEIGHT</span><div><input id="output-height" type="number" min="1" max="16384" aria-label="Output height"><span>px</span></div></label></div><p class="hint">Your canvas stays fixed as the image grows.</p></section>
+        <section class="control-section"><div class="section-label"><h3>Zoom & position</h3><div class="zoom-value"><input id="zoom-number" type="number" min="100" max="800" step="1" aria-label="Zoom percent"><span>%</span></div></div><input id="zoom" class="range" type="range" min="100" max="300" step="0.5" value="100" aria-label="Zoom"><div class="range-labels"><span>100%</span><span>300%</span></div><div class="pan-controls"><label>Horizontal<input id="pan-x" type="range" min="-100" max="100" value="0" aria-label="Horizontal position"></label><label>Vertical<input id="pan-y" type="range" min="-100" max="100" value="0" aria-label="Vertical position"></label></div><button id="center" class="full-button">Center image <span>⌾</span></button></section>
+        <section class="control-section"><div class="section-label"><h3>Presets</h3><button id="preset-save" class="text-button accent">+ Save current</button></div><div id="presets" class="preset-list"></div><span class="preset-target-label">CHOOSE A PRESET, THEN APPLY TO</span><div class="preset-target-actions"><button id="preset-apply-current" disabled>Current</button><button id="preset-apply-selected" disabled>Selected (0)</button></div><button id="preset-apply" class="full-button" disabled>Apply preset to all images <span>↗</span></button><p class="hint">Your saved presets stay in this browser.</p></section>
+        <section class="control-section metadata"><div class="section-label"><h3>Image details</h3><span id="role-badge">MAIN</span></div><label>Filename<input id="image-name" type="text" autocomplete="off" placeholder="Screenshot name"></label><label>Gallery role<select id="image-role"><option value="main">Main gallery image</option><option value="angle">Extra angle</option><option value="exclude">Exclude from wiki code</option></select></label><label id="parent-label" hidden>Attach to<select id="image-parent"></select></label><label id="caption-label">Gallery caption<textarea id="image-caption" rows="3" placeholder="Describe this location… Wiki links are welcome."></textarea></label><label id="angle-caption-label">Angle template caption<input id="angle-caption" type="text" placeholder="Use the mouse as a guide"></label></section>
+      </fieldset>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="export-dialog"><form method="dialog" class="dialog-inner"><div class="dialog-top"><div><span class="eyebrow accent">READY FOR THE WIKI</span><h2>Export your images</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div><p class="dialog-description">New files, straight to your chosen folder. Existing files get a numbered copy.</p><div class="form-grid"><label>Images<select id="export-scope"><option value="all">All images</option><option value="selected">Selected images</option><option value="current">Current image</option></select></label><label>File format<select id="export-format"><option value="png">PNG · Lossless</option><option value="webp">WebP</option><option value="jpeg">JPEG</option></select></label></div><label id="quality-label" hidden>Quality <span id="quality-value">92%</span><input id="export-quality" type="range" min="10" max="100" value="92"></label><button type="button" class="folder-button" id="choose-folder"><svg><use href="#i-folder"/></svg><span id="folder-label">Choose an output folder<span>Select a folder on your computer</span></span><span>↗</span></button><p class="hint" id="folder-support" role="status"></p><label class="check-label export-wiki-check"><input id="export-wiki" type="checkbox"> Also save gallery wikitext as a .txt file</label><div id="export-summary" class="export-summary"></div><progress id="export-progress" max="1" value="0" hidden></progress><div class="dialog-bottom"><span id="export-status">Original images are always preserved.</span><button type="button" class="primary" id="export-run"><svg><use href="#i-download"/></svg>Export to folder</button></div></form></dialog>
+  <dialog id="wiki-dialog" class="wide-dialog"><div class="dialog-inner"><div class="dialog-top"><div><span class="eyebrow accent">FROM WORKSPACE TO WIKI</span><h2>Your gallery, ready to paste.</h2></div><button class="close" data-close="wiki-dialog" aria-label="Close">×</button></div><p class="dialog-description">Gallery order follows your library. Assign extra angles in Image details, or select up to four and use “Attach angles.”</p><div class="wiki-toolbar"><span id="wiki-stats"></span><label class="check-label"><input id="wiki-underscores" type="checkbox" checked> Underscores in Angle filenames</label></div><textarea id="wiki-code" class="code-output" readonly spellcheck="false" aria-label="Generated gallery wikitext"></textarea><p class="hint">Wiki links and template captions stay exactly as you type them. Angle filenames use underscores. Export first if your destination already contains files with the same names.</p><div class="dialog-bottom"><span id="wiki-name-note">Uses the file format selected in Export.</span><button id="copy-wiki" class="primary"><svg><use href="#i-code"/></svg>Copy gallery code</button></div></div></dialog>
+  <dialog id="rename-dialog"><div class="dialog-inner"><div class="dialog-top"><div><span class="eyebrow accent">A LITTLE ORDER</span><h2>Batch rename</h2></div><button class="close" data-close="rename-dialog" aria-label="Close">×</button></div><p class="dialog-description" id="rename-description"></p><label>Name pattern<input id="rename-pattern" value="Location {n}" placeholder="Hidden Harvest - Location {n}"></label><p class="hint"><code>{n}</code> = sequence number · <code>{name}</code> = current name</p><div class="form-grid"><label>Start at<input id="rename-start" type="number" min="0" max="999999" value="1"></label><label>Number padding<select id="rename-padding"><option value="1">1, 2, 3…</option><option value="2">01, 02, 03…</option><option value="3">001, 002, 003…</option></select></label></div><div id="rename-preview" class="rename-preview"></div><div class="dialog-bottom"><span>Follows the order in your library.</span><button id="rename-run" class="primary">Rename images</button></div></div></dialog>
+  <dialog id="rename-current-dialog"><form id="rename-current-form" class="dialog-inner"><div class="dialog-top"><div><span class="eyebrow accent">RENAME CURRENT IMAGE · F2</span><h2>Give this shot a name.</h2></div><button type="button" class="close" data-close="rename-current-dialog" aria-label="Close">×</button></div><label>Filename<input id="rename-current-name" type="text" autocomplete="off" required maxlength="180"></label><div class="dialog-bottom"><span>Enter to save · Esc to cancel.<br>The original file stays untouched.</span><button type="submit" class="primary">Rename image</button></div></form></dialog>
+  <dialog id="preset-dialog"><div class="dialog-inner"><div class="dialog-top"><h2>Save a framing preset</h2><button class="close" data-close="preset-dialog" aria-label="Close">×</button></div><label>Preset name<input id="preset-name" maxlength="60" placeholder="My HUD-free landscape"></label><p class="hint">Saves zoom, position, and canvas dimensions. Original-resolution presets adapt to each source image.</p><div class="dialog-bottom"><span></span><button id="preset-confirm" class="primary">Save preset</button></div></div></dialog>
+  <dialog id="attach-dialog"><div class="dialog-inner"><div class="dialog-top"><h2>Attach extra angles</h2><button class="close" data-close="attach-dialog" aria-label="Close">×</button></div><p class="dialog-description" id="attach-description"></p><label>Main gallery image<select id="attach-parent"></select></label><p class="hint">Each main image supports up to four angles, in library order.</p><div class="dialog-bottom"><span></span><button id="attach-run" class="primary">Attach angles</button></div></div></dialog>
+  <dialog id="shortcuts-dialog" aria-labelledby="shortcuts-title">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+        <button type="button" class="close" data-close="shortcuts-dialog" aria-label="Close shortcuts" autofocus>×</button>
+      </div>
+      <section class="shortcut-group">
+        <h3>Image library</h3>
+        <dl>
+          <dt><kbd>Ctrl+V</kbd></dt><dd>Paste images from the clipboard.</dd>
+          <dt><kbd>↑</kbd> / <kbd>↓</kbd></dt><dd>Switch to the previous or next image.</dd>
+          <dt><kbd>Enter</kbd> / <kbd>Space</kbd></dt><dd>Open the focused image card.</dd>
+          <dt><kbd>Ctrl</kbd> + click</dt><dd>Add or remove an image from the selection.</dd>
+          <dt><kbd>Shift</kbd> + click</dt><dd>Select a range of images.</dd>
+          <dt><kbd>Alt+↑</kbd> / <kbd>Alt+↓</kbd></dt><dd>Move selected images up or down.</dd>
+          <dt><kbd>F2</kbd></dt><dd>Rename the current image.</dd>
+        </dl>
+      </section>
+      <section class="shortcut-group">
+        <h3>Framing</h3>
+        <dl>
+          <dt>Scroll over preview</dt><dd>Zoom in or out.</dd>
+          <dt>Drag preview</dt><dd>Reposition the image.</dd>
+          <dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd>Nudge horizontally with the preview focused.</dd>
+          <dt><kbd>Shift</kbd> + arrow keys</dt><dd>Nudge in any direction with the preview focused.</dd>
+          <dt><kbd>Ctrl+Z</kbd></dt><dd>Undo the last framing change.</dd>
+          <dt><kbd>Ctrl+Y</kbd> / <kbd>Ctrl+Shift+Z</kbd></dt><dd>Redo a framing change.</dd>
+          <dt><kbd>Ctrl+C</kbd></dt><dd>Copy the formatted image as a full-size PNG.</dd>
+          <dt>Hold <kbd>Space</kbd> / <kbd>Enter</kbd></dt><dd>Compare with the original when the compare button is focused.</dd>
+        </dl>
+      </section>
+      <section class="shortcut-group">
+        <h3>Dialogs</h3>
+        <dl>
+          <dt><kbd>Enter</kbd></dt><dd>Save a new name in the single-image rename dialog.</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Close the open dialog.</dd>
+        </dl>
+      </section>
+      <p class="hint">Click the preview before using image shortcuts if you’re editing a name or caption.</p>
+    </div>
+  </dialog>
+  <script src="core.js"></script><script src="app.js"></script>
+</body>
+</html>

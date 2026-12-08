@@ -1,244 +1,109 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!DOCTYPE html><html lang="en" data-theme="dark"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ervin Owusu — Computer Science student at Rensselaer Polytechnic Institute with experience in embedded flight software, research, QA, MediaWiki, and UI/UX design.">
-    <meta name="theme-color" content="#050505">
-    <title>Ervin Owusu | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Ervin Owusu, Computer Science student at RPI. Selected software projects, web design, embedded flight software, and research.">
+    <meta name="theme-color" content="#171717">
+    <title>Ervin Owusu | Software &amp; Web Projects</title>
+    <script src="theme.js"></script><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="woodland-demo.css">
+    <script src="script.js" defer=""></script>
+    <script src="woodland-demo.js" defer=""></script>
 </head>
-<body>
-    <header class="site-header" id="top">
-        <div class="shell header-inner">
-            <a class="brand" href="#top">
-                <strong>Ervin Owusu</strong>
-                <span>Computer Science @ RPI • Research • Systems • UI/UX</span>
-            </a>
+<body><svg class="icon-sprite" aria-hidden="true"><defs><symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></symbol><symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 14A8.7 8.7 0 0 1 10 3.5 8.8 8.8 0 1 0 20.5 14Z"></path></symbol><symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7l-4-4Z"></path><path d="M14 3v5h4M9 12h6m-6 4h6"></path></symbol><symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"></path></symbol><symbol id="icon-network" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"></path></symbol><symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 6 9 7 9-7"></path></symbol><symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V3H3v13h5"></path></symbol><symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"></path></symbol><symbol id="icon-theater" viewBox="0 0 24 24"><path d="M3 4h18v15H3zM7 4v15m10-15v15M3 8h4m10 0h4M3 15h4m10 0h4"></path><path d="m10 9 5 3-5 3Z"></path></symbol><symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4m10-4v4M3 11h18M7 15h3m4 0h3m-10 3h3"></path></symbol><symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"></path></symbol><symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-9 9 9 5 9-5M3 16l9 5 9-5"></path></symbol><symbol id="icon-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M7 3v18m10-18v18M3 8h4m10 0h4M3 16h4m10 0h4"></path></symbol><symbol id="icon-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V3h8v4M3 12c6 4 12 4 18 0M10 14h4"></path></symbol><symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol><symbol id="icon-search" viewBox="0 0 24 24"><rect x="3" y="3" width="13" height="18" rx="2"></rect><path d="M7 7h5m-5 4h2"></path><circle cx="15" cy="14" r="4"></circle><path d="m18 17 4 4"></path></symbol><symbol id="icon-frame" viewBox="0 0 24 24"><path d="M4 14V4h10M20 10v10H10M8 8h8v8H8Z"></path></symbol></defs></svg>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="portfolio-layout" id="top">
+        <header class="profile"><div class="profile-top"><span class="identity-mark" aria-hidden="true">EO</span><div class="theme-switch" role="group" aria-label="Color theme"><button type="button" data-theme-choice="light" aria-label="Use light theme" aria-pressed="false" title="Light theme"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-sun"></use></svg><span>Light</span></button><button type="button" data-theme-choice="dark" aria-label="Use dark theme" aria-pressed="true" title="Dark theme"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-moon"></use></svg><span>Dark</span></button></div></div>
+            <a class="name-link" href="#top"><h1>Ervin Owusu</h1></a>
+            <p class="profile-role">Computer Science at RPI<br>Graduating May 2027</p>
+            <p class="profile-intro">I build software and websites, with an interest in how people use them.</p>
+            <p class="profile-note">Based in Troy, NY &amp; Seymour, CT.</p>
 
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
-                <span></span><span></span>
-            </button>
+            <nav class="site-nav" aria-label="Primary navigation"><a href="#experience" aria-current="location">Experience</a>
+                <a href="#projects">Projects (11)</a>
 
-            <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
                 <a href="#about">About</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
                 <a href="#contact">Contact</a>
             </nav>
-        </div>
-    </header>
+            <a class="resume-link button button-primary" href="assets/Ervin-Owusu-Resume.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-file"></use></svg><span>View resume (PDF)</span></a>
+            <div class="profile-links"><a class="button" href="https://github.com/ErvinOwusu" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-code"></use></svg>GitHub</a><a class="button" href="https://www.linkedin.com/in/ervin-owusu-8a146b284/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-network"></use></svg>LinkedIn</a><a class="button" href="mailto:ejowusu486@gmail.com" aria-label="Email Ervin (opens your email app)" title="Open your email app"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-mail"></use></svg>Email me</a><button class="button" type="button" data-copy-email=""><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-copy"></use></svg>Copy email</button></div>
+        <p class="copy-status" role="status" aria-live="polite"></p></header>
 
-    <main class="shell">
-        <section class="intro" id="about">
-            <div class="intro-main">
-                <p class="eyebrow">Computer Science • Rensselaer Polytechnic Institute • Class of 2027</p>
-                <h1>Ervin Owusu</h1>
-                <p class="intro-copy">Computer Science major with a minor in Cognitive Science at <strong>Rensselaer Polytechnic Institute</strong> (Class of 2027). Experienced in C/C++, Python, Java, and web development, including developing embedded flight software within NASA's core Flight System (cFS) framework. Interested in problem-solving, software development, and user-focused design.</p>
-                <p class="intro-copy secondary">My work includes embedded flight software, programming, research, web infrastructure, game QA, and UI/UX design.</p>
-                <div class="link-row">
-                    <a class="primary-link" href="mailto:ejowusu486@gmail.com">ejowusu486@gmail.com</a>
-                    <a href="https://www.linkedin.com/in/ervin-owusu-8a146b284/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-                    <a href="https://github.com/ErvinOwusu" target="_blank" rel="noreferrer">GitHub ↗</a>
-                </div>
-            </div>
-
-            <aside class="education-summary compact-card">
-                <div class="card-heading">
-                    <h2>Education</h2>
-                    <span>Aug. 2023 — May 2027</span>
-                </div>
-                <strong>Rensselaer Polytechnic Institute</strong>
-                <p>B.S. Computer Science • Minor in Cognitive Science</p>
-                <p class="muted">Troy, NY</p>
-                <div class="divider"></div>
-                <h3>Relevant Coursework</h3>
-                <div class="chips small-chips">
-                    <span>Programming Languages</span><span>Database Systems</span><span>Software Design &amp; Documentation</span><span>Data Structures</span><span>Intro to Algorithms</span><span>Principles of Software</span><span>Computer Organization</span><span>Linear Algebra</span><span>Social Computing</span><span>Intro to Cognitive Science</span><span>Behavioral Neuroscience</span>
-                </div>
-            </aside>
-        </section>
-
-        <section class="content-section" id="experience">
-            <details class="section-disclosure" open>
-            <summary class="section-title">
-                <h2>Experience</h2>
-            </summary>
-
-            <div class="experience-grid">
-                <article class="experience-card experience-wide">
-                    <div class="item-heading">
-                        <div>
-                            <h3>Core Flight System (cFS) Software Intern</h3>
-                            <p class="company">Red Canyon Engineering &amp; Software</p>
-                        </div>
-                        <div class="item-meta">June 2026 — Aug. 2026<br><span>Remote / Virtual</span></div>
+        <main id="main" tabindex="-1"><section class="section" id="experience" aria-labelledby="experience-title">
+                <div class="section-heading"><h2 id="experience-title">Experience</h2></div>
+                <article class="experience">
+                    <p class="experience-date">Jun. — Aug. 2026</p>
+                    <div><h3>cFS Software Intern</h3><p class="organization">Red Canyon Engineering &amp; Software · Remote</p>
+                        <ul>
+                            <li>Developed and modified C/C++ embedded flight software within NASA’s core Flight System framework on Linux virtual machines.</li>
+                            <li>Worked on command definitions, message and payload structures, validation, and dispatch logic for cFE Software Bus communication.</li>
+                            <li>Built and debugged applications with CMake/Make, resolved unit-test build issues with C stubs, and used Python scripts and ground tools to verify commands and telemetry.</li>
+                            <li>Kept modular repositories and dependencies synchronized through recursive Git submodule workflows.</li>
+                        </ul>
                     </div>
-                    <ul>
-                        <li>Developed and modified C/C++ embedded flight software components within NASA's core Flight System (cFS) framework on Linux virtual machines.</li>
-                        <li>Maintained synched workspace and dependency consistency across modular repositories using recursive Git submodule procedures.</li>
-                        <li>Implemented custom command function codes, message structures, and payload definitions in application header files for cFE Software Bus communication.</li>
-                        <li>Compiled application binaries using CMake/Make build systems and resolved unit test coverage failures by implementing functional C stubs.</li>
-                        <li>Utilized Python header parsing scripts and ground system GUI tools to translate binary command files and verify real-time telemetry.</li>
-                    </ul>
                 </article>
-
-                <article class="experience-card">
-                    <div class="item-heading">
-                        <div>
-                            <h3>Undergraduate Research Assistant</h3>
-                            <p class="company">Carnegie Labs, Rensselaer Polytechnic Institute</p>
-                        </div>
-                        <div class="item-meta">Mar. 2026 — Present<br><span>Troy, NY</span></div>
+                <article class="experience">
+                    <p class="experience-date">Mar. 2026 — Present</p>
+                    <div><h3>Undergraduate Research Assistant</h3><p class="organization">Carnegie Labs, RPI · Troy, NY</p>
+                        <p>I run participant sessions for ADHD/antisaccade and Tetris Tutor studies under Jacquelyn H. Berry, PhD. My research work spans 100+ participant sessions, collecting eye-tracking and behavioral data, calibrating Tobii Pro equipment, and checking data quality and procedural consistency.</p>
                     </div>
-                    <ul>
-                        <li>Contributed to the Anti-Saccade Population Study under PI Jacquelyn H. Berry, PhD, analyzing eye-movement control and inhibitory attention mechanisms.</li>
-                        <li>Managed high-fidelity ocular data collection using Tobii Pro eye-tracking systems and GameChanger Research software across diverse participant samples.</li>
-                        <li>Conducted real-time quality control and behavioral monitoring during experimental trials to identify and mitigate procedural deviations.</li>
-                    </ul>
                 </article>
-
-                <article class="experience-card">
-                    <div class="item-heading">
-                        <div>
-                            <h3>Lead Administrator &amp; Site Director</h3>
-                            <p class="company">PARKOUR Reborn Wiki</p>
-                        </div>
-                        <div class="item-meta">Dec. 2022 — Present<br><span>Remote</span></div>
+                <article class="experience">
+                    <p class="experience-date">May 2025 — Present</p>
+                    <div><h3>QA Tester &amp; UI/UX Designer</h3><p class="organization">AOT Revolution &amp; PARKOUR Reborn</p>
+                        <p>I reproduce bugs, document reproduction steps, and verify fixes with development teams. I also design and prototype player interfaces, skill trees, HUD elements, onboarding flows, and menus.</p>
                     </div>
-                    <ul>
-                        <li>Developed and maintain an independent video game encyclopedia serving a community platform with over 27M+ lifetime visits.</li>
-                        <li>Executed a complete platform migration from Fandom to an independent MediaWiki infrastructure (Miraheze), preserving full revision histories, media assets, templates, and site configurations.</li>
-                        <li>Manage content governance, editorial guidelines, custom CSS/HTML themes, and technical documentation across 50+ core pages.</li>
-                    </ul>
-                    <div class="item-links"><a href="https://parkourreborn.wiki/" target="_blank" rel="noreferrer">Visit Wiki ↗</a></div>
                 </article>
-            </div>
-
-            <div class="subsection-label">Additional Employment</div>
-            <div class="additional-grid">
-                <article class="additional-card">
-                    <div>
-                        <h3>Administrative Assistant (Work Study)</h3>
-                        <p>RPI ISE Department</p>
-                    </div>
-                    <span>2025 — Present</span>
-                    <p>Support daily operations and event coordination in a professional academic environment.</p>
+                <article class="experience">
+                    <p class="experience-date">Sep. 2025 — Present</p>
+                    <div><h3>Administrative Assistant</h3><p class="organization">RPI Industrial &amp; Systems Engineering Department</p><p>Support office operations, clerical work, and event coordination through RPI’s work-study program.</p></div>
                 </article>
-                <article class="additional-card">
-                    <div>
-                        <h3>Service &amp; Logistics Roles</h3>
-                        <p>Various Locations</p>
-                    </div>
-                    <span>2020 — 2025</span>
-                    <p>Back of House (Country Club of Waterbury, 2021–2024), Package Handler (FedEx, Summer 2025), Volunteer Cashier/Runner (Beacon Hose Co. 1, 2020–2023).</p>
-                </article>
-            </div>
-            </details>
-        </section>
+                <p class="additional-work">Earlier work includes package handling at UPS and FedEx, back-of-house work at the Country Club of Waterbury, and event support at Beacon Hose Co. 1.</p>
+            </section>
+            <section class="section" id="projects" aria-labelledby="projects-title"><div class="section-heading"><div><h2 id="projects-title">Selected Projects &amp; Personal Tools</h2><p>Websites, applications, and a few experiments I have developed</p></div></div><div class="project-list"><article class="project"><div class="project-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"></use></svg></div><div class="project-content"><div class="project-heading"><h3><a class="project-title-link" href="https://parkourreborn.wiki/" target="_blank" rel="noopener noreferrer">PARKOUR Reborn Wiki</a></h3><span class="project-type">Website</span></div><p>I designed and built the wiki’s interface, including its HTML/CSS layouts, navigation, and reusable MediaWiki templates. I manage the content, documentation, and editing standards, and led the move from Fandom to Miraheze.</p><p class="project-tools">HTML/CSS · MediaWiki · Technical documentation</p><div class="item-links"><a class="small-button" href="https://parkourreborn.wiki/" target="_blank" rel="noopener noreferrer" title="Open PARKOUR Reborn Wiki website" aria-label="Open PARKOUR Reborn Wiki website">Open Website</a></div><div class="screenshot-gallery" data-gallery="PARKOUR Reborn Wiki" aria-label="PARKOUR Reborn Wiki screenshots"><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/wiki-homepage.png" data-caption="PARKOUR Reborn Wiki — Homepage &amp; navigation" aria-label="View PARKOUR Reborn Wiki screenshot: Homepage &amp; navigation" aria-haspopup="dialog"><img src="assets/screenshots/wiki-homepage.png" alt="PARKOUR Reborn Wiki — Homepage &amp; navigation" width="1920" height="919"><span>Homepage &amp; navigation</span></button><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/wiki-crafting.png" data-caption="PARKOUR Reborn Wiki — Crafting interface" aria-label="View PARKOUR Reborn Wiki screenshot: Crafting interface" aria-haspopup="dialog"><img src="assets/screenshots/wiki-crafting.png" alt="PARKOUR Reborn Wiki — Crafting interface" width="1920" height="919"><span>Crafting interface</span></button><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/wiki-profile.png" data-caption="PARKOUR Reborn Wiki — Founder &amp; administrator profile" aria-label="View PARKOUR Reborn Wiki screenshot: Founder &amp; administrator profile" aria-haspopup="dialog"><img src="assets/screenshots/wiki-profile.png" alt="PARKOUR Reborn Wiki — Founder &amp; administrator profile" width="1920" height="919"><span>Founder &amp; administrator profile</span></button></div><details class="project-notes"><summary>More about the work</summary><div>
+                        <p>My work covers both the site itself and the information people come to find: building page layouts and templates, organizing navigation, documenting updates, and keeping content consistent across the wiki.</p>
+                        <p>I also maintain an indexed Obsidian vault made from the wiki’s XML export. The local copy preserves page sources and links, so future editing work can use the existing site as context.</p>
+                    </div></details></div></article><article class="project" id="fairshare"><div class="project-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-briefcase"></use></svg></div>
+<div class="project-content">
+  <div class="project-heading"><h3>FairShare</h3><span class="project-type">Team project · Software Design &amp; Documentation</span></div>
+  <p>A web app for roommates to track shared expenses, balances, household inventory, and shopping lists. Built with a five-person team for RPI’s Software Design and Documentation course.</p>
+  <p>I worked on the HTML/CSS interface, household creation and invitation forms, and testing documentation.</p>
+  <p class="project-tools">Vue · Java / Spring Boot · Supabase / PostgreSQL · HTML/CSS</p>
+  <div class="item-links"><a class="small-button" href="https://fair-share-flame.vercel.app/" target="_blank" rel="noopener noreferrer" title="Open FairShare website" aria-label="Open FairShare website">Open Website</a><a class="small-button" href="https://github.com/ErvinOwusu/Fair-Share" target="_blank" rel="noopener noreferrer" title="Open FairShare source" aria-label="Open FairShare source">Open Source</a></div>
+  <details class="project-notes"><summary>Project details</summary><div><p>The app connects household pages to a Java API and Supabase for accounts and saved data. A guest household lets visitors explore the interface without creating an account.</p><p>My household-management work included forms for creating households and generating invitations through the existing API. I also expanded testing documentation and checked guest demo access, sidebar navigation, and shopping-list persistence.</p></div></details>
+</div></article><article class="project"><div class="project-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-calendar"></use></svg></div><div class="project-content"><div class="project-heading"><h3>Course Catalog &amp; Tools Suite</h3><span class="project-type">Java application</span></div><p>A Java application with a course catalog, schedule generator, and flashcard study tool. Built in June 2022.</p><p class="project-tools">Java · Object-oriented programming</p><div class="item-links"><a class="small-button demo-link" href="demos/woodland/index.html" data-woodland-demo="" aria-haspopup="dialog" title="Open Course Catalog &amp; Tools Suite demo" aria-label="Open Course Catalog &amp; Tools Suite demo">Open Demo</a><a class="small-button" href="https://github.com/ErvinOwusu/Woodland-End-of-Year-Project" target="_blank" rel="noopener noreferrer" title="Open Course Catalog &amp; Tools Suite source" aria-label="Open Course Catalog &amp; Tools Suite source">Open Source</a></div></div></article><article class="project" id="tools"><div class="project-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-film"></use></svg></div><div class="project-content"><div class="project-heading"><h3>Faceless Studio</h3><span class="project-type">Media workspace</span></div><p>A local workspace for planning and managing media projects, with files, notes, schedules, timeline editing, and publishing reviews in one place. Google OAuth 2.0 connects YouTube accounts, and the YouTube Data API syncs channel/video information and supports metadata updates, uploads, and publication scheduling.</p><p class="project-tools">React · Node.js · SQLite · FFmpeg · Google APIs</p><div class="screenshot-gallery" data-gallery="Faceless Studio" aria-label="Faceless Studio screenshots"><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/faceless-dashboard.png" data-caption="Faceless Studio — Dashboard" aria-label="View Faceless Studio screenshot: Dashboard" aria-haspopup="dialog"><img src="assets/screenshots/faceless-dashboard.png" alt="Faceless Studio dashboard" width="1920" height="919"><span>Dashboard</span></button><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/faceless-projects.png" data-caption="Faceless Studio — Project board" aria-label="View Faceless Studio screenshot: Project board" aria-haspopup="dialog"><img src="assets/screenshots/faceless-projects.png" alt="Faceless Studio project board" width="1920" height="919"><span>Project board</span></button><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/faceless-channels.png" data-caption="Faceless Studio — Channel connections" aria-label="View Faceless Studio screenshot: Channel connections" aria-haspopup="dialog"><img src="assets/screenshots/faceless-channels.png" alt="Faceless Studio channel connections" width="1920" height="919"><span>Channel connections</span></button><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/faceless-publishing.png" data-caption="Faceless Studio — Publishing overview" aria-label="View Faceless Studio screenshot: Publishing overview" aria-haspopup="dialog"><img src="assets/screenshots/faceless-publishing.png" alt="Faceless Studio publishing overview" width="1920" height="919"><span>Publishing overview</span></button></div><details class="project-notes"><summary>Project details</summary><div><p>The Google integration uses OAuth 2.0 with PKCE and token refresh for channel connections. It calls YouTube Data API v3 for channel statistics, video synchronization, resumable uploads, and metadata changes, and supports channel reports through the YouTube Analytics API. Refresh tokens are encrypted locally using Windows DPAPI.</p><p>The app includes media previews, source review, narration timing, and export workflows. Recent work has focused on preserving edits during synchronization, improving timeline playback, and making audio transitions smoother.</p></div></details></div></article><article class="project"><div class="project-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-briefcase"></use></svg></div><div class="project-content"><div class="project-heading"><h3>Application Copy Desk</h3><span class="project-type">Browser extension · In development</span></div><p>A browser extension for reusing application information and managing job-specific resumes and cover letters. It keeps LaTeX versions organized, compiles and previews PDFs, and lets me review proposed edits before attaching a document.</p><p class="project-tools">JavaScript · Browser extensions · Node.js · LaTeX</p><details class="project-notes"><summary>Project details</summary><div><p>Features include a reusable answer library, profile-based autofill, version history, and direct attachment of reviewed PDFs. Autofill support is still being refined for the custom controls used by different application platforms.</p></div></details></div></article><article class="project"><div class="project-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-clock"></use></svg></div><div class="project-content"><div class="project-heading"><h3>Timestamp Desk</h3><span class="project-type">Browser tool</span></div><p>Convert dates into Discord timestamps, preview the available display formats, or decode an existing Unix timestamp. Quick presets, local/UTC controls, and one-click copying make scheduling messages easier.</p><p class="project-tools">JavaScript · Date/time handling · Browser APIs</p><div class="item-links"><a class="small-button" href="demos/timestamp/index.html" target="_blank" rel="noopener" title="Open Timestamp Desk demo" aria-label="Open Timestamp Desk demo">Open Demo</a></div><div class="screenshot-gallery" data-gallery="Timestamp Desk" aria-label="Timestamp Desk screenshots"><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/timestamp-decode.png" data-caption="Timestamp Desk — Decode timestamps" aria-label="View Timestamp Desk screenshot: Decode timestamps" aria-haspopup="dialog"><img src="assets/screenshots/timestamp-decode.png" alt="Timestamp Desk decode timestamps" width="1920" height="919"><span>Decode timestamps</span></button><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/timestamp-create.png" data-caption="Timestamp Desk — Create timestamps" aria-label="View Timestamp Desk screenshot: Create timestamps" aria-haspopup="dialog"><img src="assets/screenshots/timestamp-create.png" alt="Timestamp Desk create timestamps" width="1920" height="919"><span>Create timestamps</span></button></div></div></article><article class="project"><div class="project-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"></use></svg></div><div class="project-content"><div class="project-heading"><h3>Clipboard Search</h3><span class="project-type">Windows utility</span></div><p>A small desktop utility for searching copied text without pasting it into another app. A global shortcut opens the editor, with match counts, case-sensitive search, and a spell-check review that lets me accept or skip suggestions.</p><p>Like most people, I copy text constantly without thinking about it. But I found it annoying trying to find specific content within, for example, a series of messages sent in a group chat. There are some search features, but they're not as quick and lightweight as a browser's native CTRL + F. That's why I made this, to let me search through text in almost any scenario</p><p class="project-tools">C# · Windows Forms · Ollama</p><div class="screenshot-gallery" data-gallery="Clipboard Search" aria-label="Clipboard Search screenshots"><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/clipboard-search.png" data-caption="Clipboard Search — Search and edit" aria-label="View Clipboard Search screenshot: Search and edit" aria-haspopup="dialog"><img src="assets/screenshots/clipboard-search.png" alt="Clipboard Search search and edit" width="1232" height="891"><span>Search and edit</span></button></div><details class="project-notes"><summary>Project details</summary><div><p>Spell Check is a work in progress.</p><p>The editor keeps drafts in memory, supports next/previous match navigation, and sits in the system tray between uses. Spell Check offers fast and thorough local-model checks, with Windows spelling as a fallback.</p></div></details></div></article><article class="project"><div class="project-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-frame"></use></svg></div><div class="project-content"><div class="project-heading"><h3>FrameForge</h3><span class="project-type">Screenshot workspace</span></div><p>A screenshot workspace built for the PARKOUR Reborn Wiki. Frame batches of images, save framing presets, organize alternate angles, and export images alongside their MediaWiki gallery code.</p><p>I made FrameForge to avoid repeating the same image preparation steps for the wiki: framing screenshots, keeping alternate angles organized, and putting together gallery markup. It brings those tasks into one workspace so I can prepare a batch of images and their MediaWiki gallery code together.</p><p class="project-tools">JavaScript · Canvas · Browser-based image processing</p><div class="item-links"><a class="small-button" href="demos/frameforge/index.html" target="_blank" rel="noopener" title="Open FrameForge demo" aria-label="Open FrameForge demo">Open Demo</a></div><div class="screenshot-gallery" data-gallery="FrameForge" aria-label="FrameForge screenshots"><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/frameforge-workspace.png" data-caption="FrameForge — Image framing" aria-label="View FrameForge screenshot: Image framing" aria-haspopup="dialog"><img src="assets/screenshots/frameforge-workspace.png" alt="FrameForge — Image framing" width="1920" height="992"><span>Image framing</span></button><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/frameforge-overview.png" data-caption="FrameForge — Workspace overview" aria-label="View FrameForge screenshot: Workspace overview" aria-haspopup="dialog"><img src="assets/screenshots/frameforge-overview.png" alt="FrameForge — Workspace overview" width="1920" height="992"><span>Workspace overview</span></button><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/frameforge-gallery-code.png" data-caption="FrameForge — MediaWiki gallery code" aria-label="View FrameForge screenshot: MediaWiki gallery code" aria-haspopup="dialog"><img src="assets/screenshots/frameforge-gallery-code.png" alt="FrameForge — MediaWiki gallery code" width="1920" height="992"><span>MediaWiki gallery code</span></button><button type="button" class="screenshot-thumb" data-screenshot="assets/screenshots/frameforge-shortcuts.png" data-caption="FrameForge — Keyboard shortcuts" aria-label="View FrameForge screenshot: Keyboard shortcuts" aria-haspopup="dialog"><img src="assets/screenshots/frameforge-shortcuts.png" alt="FrameForge — Keyboard shortcuts" width="1920" height="992"><span>Keyboard shortcuts</span></button></div><details class="project-notes"><summary>Project details</summary><div><p>Includes batch renaming, image ordering, zoom and positioning, undo/redo, and PNG/JPEG/WebP export. Image processing happens in the browser, and original files are kept intact.</p></div></details></div></article><article class="project"><div class="project-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-layers"></use></svg></div><div class="project-content"><div class="project-heading"><h3>Data Structures Projects</h3><span class="project-type">Coursework</span></div><p>Selected C++ coursework from RPI’s Data Structures course.</p><p class="project-tools">C++ · Data structures · Algorithms</p><div class="item-links"><a class="small-button" href="https://github.com/ErvinOwusu/Data-Structures-Projects" target="_blank" rel="noopener noreferrer" title="Open Data Structures Projects source" aria-label="Open Data Structures Projects source">Open Source</a></div></div></article><article class="project"><div class="project-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-theater"></use></svg></div><div class="project-content"><div class="project-heading"><h3>3D Theater Experience</h3><span class="project-type">Interactive web</span></div><p>A browser-based theater scene built with Three.js and custom Blender models, with animated searchlights, overlays, and GLTF model loading.</p><p class="project-tools">Three.js · JavaScript · Blender</p><div class="item-links"><a class="small-button" href="https://ervinowusu.github.io/three-js-project/" target="_blank" rel="noopener noreferrer" title="Open 3D Theater Experience demo" aria-label="Open 3D Theater Experience demo">Open Demo</a><a class="small-button" href="https://github.com/ErvinOwusu/three-js-project" target="_blank" rel="noopener noreferrer" title="Open 3D Theater Experience source" aria-label="Open 3D Theater Experience source">Open Source</a></div></div></article><article class="project"><div class="project-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-globe"></use></svg></div><div class="project-content"><div class="project-heading"><h3>Woodland Metal Works</h3><span class="project-type">Business website</span></div><p>A business website I led development of in high school, including its homepage, product catalog, FAQ, and contact pages.</p><p class="project-tools">HTML · CSS · JavaScript</p><div class="item-links"><a class="small-button" href="https://ervinowusu.github.io/WMW/" target="_blank" rel="noopener noreferrer" title="Open Woodland Metal Works website" aria-label="Open Woodland Metal Works website">Open Website</a><a class="small-button" href="https://github.com/ErvinOwusu/WMW" target="_blank" rel="noopener noreferrer" title="Open Woodland Metal Works source" aria-label="Open Woodland Metal Works source">Open Source</a></div></div></article></div><details class="development-note"><summary>About the development process</summary><p>The personal tools listed here are developed with AI coding assistance. My work includes defining the workflows, testing them in daily use, and refining the behavior and interfaces.</p></details></section>
 
-        <section class="content-section" id="projects">
-            <details class="section-disclosure" open>
-            <summary class="section-title">
-                <h2>Projects &amp; QA Experience</h2>
-            </summary>
 
-            <div class="project-grid">
-                <article class="project-card">
-                    <div class="item-heading compact-heading">
-                        <div><h3>QA Tester &amp; UI/UX Designer</h3><p class="company">AOT Revolution</p></div>
-                        <div class="item-meta">Feb. 2026 — Present</div>
-                    </div>
-                    <ul>
-                        <li>Design UI/UX concepts for player data interfaces, regiment management menus, and interactive skill trees for an online title peaking at 100k+ active users.</li>
-                        <li>Collaborate directly with lead developers to resolve HUD feedback mechanics and perform system regression testing.</li>
-                    </ul>
-                </article>
 
-                <article class="project-card">
-                    <div class="item-heading compact-heading">
-                        <div><h3>QA Tester &amp; UI Designer</h3><p class="company">A Mongoose Studio (PARKOUR Reborn)</p></div>
-                        <div class="item-meta">May 2025 — Present</div>
-                    </div>
-                    <ul>
-                        <li>Perform regression and gameplay quality assurance testing for a video game experiencing 27M+ visits.</li>
-                        <li>Prototype HUD onboarding concepts, menu layouts, and contextual prompts to optimize player visual pacing.</li>
-                    </ul>
-                </article>
+            <section class="section" id="about" aria-labelledby="about-title">
+                <div class="section-heading"><h2 id="about-title">A little about me</h2></div>
+                <p>I’m studying Computer Science with a minor in Cognitive Science at Rensselaer Polytechnic Institute, graduating in May 2027. Building game wikis got me interested in documentation and web design; since then, I’ve worked on flight software, research, game testing, and tools for my own projects.</p>
+                <p>I’m also an NCAA Division III track and field athlete, competing in long jump, triple jump, and sprints. Outside of school, I enjoy UI design, game testing, and working in Blender.</p>
+                <dl class="skills">
+                    <div><dt>Languages</dt><dd>Java, Python, C, C++, JavaScript, HTML/CSS</dd></div>
+                    <div><dt>Development</dt><dd>Git, Linux/Bash, NASA cFS/cFE, CMake/Make, MediaWiki</dd></div>
+                    <div><dt>Research &amp; design</dt><dd>Tobii Pro, GameChanger Research, regression testing, UI/UX prototyping, Blender</dd></div>
+                </dl>
+            </section>
 
-                <article class="project-card">
-                    <div class="project-top"><h3>3D Theater Experience</h3><span>Three.js • Blender</span></div>
-                    <p>An interactive 3D web experience built with Three.js and custom Blender models. Features a theatrical presentation with animated searchlights, dynamic overlays, and GLTF model loading.</p>
-                    <div class="item-links"><a href="https://ervinowusu.github.io/three-js-project/" target="_blank" rel="noreferrer">Live Demo ↗</a><a href="https://github.com/ErvinOwusu/three-js-project" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-top"><h3>Data Structures Projects</h3><span>C++ • Algorithms</span></div>
-                    <p>A collection of a few projects from RPI's Data Structures course, implementing various algorithms and data structures with a focus on efficiency and clean code practices.</p>
-                    <div class="item-links"><a href="https://github.com/ErvinOwusu/Data-Structures-Projects" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-top"><h3>Course Catalog &amp; Tools Suite</h3><span>June 2022 • Java • OOP</span></div>
-                    <p>Built an OOP application featuring an interactive course catalog, customizable schedule generator, and flashcard study utility.</p>
-                    <div class="item-links"><a href="https://github.com/ErvinOwusu/Woodland-End-of-Year-Project" target="_blank" rel="noreferrer">GitHub ↗</a><a class="demo-link" href="demos/woodland/index.html" data-woodland-demo aria-haspopup="dialog">Try it</a></div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-top"><h3>Woodland Metal Works</h3><span>HTML • CSS • JavaScript</span></div>
-                    <p>A multi-page business website created during high school for a local metal works company. Led development of the site including homepage, product catalog, about page, FAQ, and contact forms.</p>
-                    <div class="item-links"><a href="https://ervinowusu.github.io/WMW/" target="_blank" rel="noreferrer">Live Site ↗</a><a href="https://github.com/ErvinOwusu/WMW" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-                </article>
-            </div>
-            </details>
-        </section>
-
-        <section class="content-section" id="skills">
-            <details class="section-disclosure" open>
-            <summary class="section-title"><h2>Technical Skills</h2></summary>
-            <div class="skills-grid">
-                <article class="skill-group"><h3>Languages</h3><div class="chips"><span>Java</span><span>Python</span><span>C</span><span>C++</span><span>HTML/CSS</span><span>JavaScript</span></div></article>
-                <article class="skill-group"><h3>Tools &amp; Frameworks</h3><div class="chips"><span>NASA cFS/cFE</span><span>Git</span><span>VS Code</span><span>Linux/Bash</span><span>MediaWiki</span><span>CMake/Make</span><span>Obsidian</span></div></article>
-                <article class="skill-group"><h3>Research &amp; Systems</h3><div class="chips"><span>Tobii Pro Eye-Tracking</span><span>GameChanger Research</span><span>Technical Documentation</span><span>Regression Testing</span><span>QA</span></div></article>
-                <article class="skill-group"><h3>Design &amp; Media</h3><div class="chips"><span>Adobe Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Blender</span><span>UI/UX Prototyping</span></div></article>
-            </div>
-            </details>
-        </section>
-
-        <section class="content-section contact-section" id="contact">
-            <details class="section-disclosure" open>
-            <summary class="section-title"><h2>Contact</h2></summary>
-            <div class="contact-grid">
-                <div><strong>Email</strong><a href="mailto:ejowusu486@gmail.com">ejowusu486@gmail.com</a></div>
-                <div><strong>Phone</strong><a href="tel:+12035848866">203-584-8866</a></div>
-                <div><strong>Location</strong><span>Seymour, CT / Troy, NY</span></div>
-                <div><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/ervin-owusu-8a146b284/" target="_blank" rel="noreferrer">Connect with me ↗</a></div>
-                <div><strong>GitHub</strong><a href="https://github.com/ErvinOwusu" target="_blank" rel="noreferrer">View my work ↗</a></div>
-            </div>
-            </details>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="shell">© <span id="year">2026</span> Ervin Owusu</div>
-    </footer>
+            <section class="section contact" id="contact" aria-labelledby="contact-title">
+                <div class="section-heading"><h2 id="contact-title">Get in touch</h2></div>
+                <p>I’m looking for software engineering opportunities after graduating in May 2027.</p>
+                <a class="contact-email" href="mailto:ejowusu486@gmail.com">ejowusu486@gmail.com</a>
+                <div class="contact-links"><a href="https://www.linkedin.com/in/ervin-owusu-8a146b284/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ErvinOwusu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="tel:+12035848866">203-584-8866</a><button class="small-button" type="button" data-copy-email=""><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-copy"></use></svg>Copy email address</button></div>
+            <p class="copy-status" role="status" aria-live="polite"></p></section>
+            <footer class="site-footer"><span>© <span id="year">2026</span> Ervin Owusu</span><a href="#top">Back to top</a></footer>
+        </main>
+    </div>
 
     <dialog class="demo-dialog" id="woodland-demo" aria-labelledby="woodland-title">
-        <div class="demo-toolbar">
-            <h2 id="woodland-title">Course Catalog &amp; Tools Suite</h2>
-            <div class="demo-actions">
-                <button type="button" data-demo-restart>Restart</button>
-                <button type="button" data-demo-close autofocus>Close</button>
-            </div>
-        </div>
+        <div class="demo-toolbar"><h2 id="woodland-title">Course Catalog &amp; Tools Suite</h2><div class="demo-actions"><button type="button" data-demo-restart="">Restart</button><button type="button" data-demo-close="" autofocus="">Close</button></div></div>
         <div id="woodland-frame"></div>
     </dialog>
-    <script src="script.js"></script>
-    <script src="woodland-demo.js"></script>
-</body>
-</html>
+
+
+
+<dialog id="screenshot-viewer" class="screenshot-viewer" aria-labelledby="screenshot-title"><div class="screenshot-toolbar"><h2 id="screenshot-title">Project screenshot</h2><div class="screenshot-actions"><button class="small-button" type="button" data-image-zoom="">View at 100%</button><a class="small-button" id="screenshot-original" target="_blank" rel="noopener">Open original</a><button class="small-button" type="button" data-image-close="" autofocus="">Close</button></div></div><div class="screenshot-stage"><img id="screenshot-image" alt=""></div><div class="screenshot-navigation"><button class="small-button" type="button" data-image-prev="">Previous</button><p id="screenshot-count" role="status" aria-live="polite"></p><button class="small-button" type="button" data-image-next="">Next</button></div></dialog>
+</body></html>

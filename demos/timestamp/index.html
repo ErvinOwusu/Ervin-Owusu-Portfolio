@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6fb">
+<meta name="description" content="Generate, decode, and copy Discord and Unix timestamps.">
+<title>Timestamp Desk</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6fb;--ink:#1a2339;--muted:#59647a;--line:#dee3ee;--accent:#414dc9;--tint:#eef0ff;--mono:'IBM Plex Mono','Cascadia Mono',Consolas,monospace;font-family:Inter,'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:14px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #707aeb;outline-offset:3px}
+[hidden]{display:none!important}
+svg{width:18px;height:18px;flex:none}
+.symbols{position:absolute;width:0;height:0;overflow:hidden}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,main{width:min(1120px,calc(100% - 56px));margin:auto}
+.bar{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.02em}
+.brand-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent);color:white}
+.bar-note{color:var(--muted);font-size:13px}
+main{padding:45px 0 25px}
+h1{margin:0;font-size:clamp(32px,5vw,48px);letter-spacing:-.058em;line-height:1.08}
+.intro{margin:11px 0 28px;color:var(--muted);font-size:15px;line-height:1.5}
+.workspace{display:grid;grid-template-columns:minmax(300px,356px) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:0 3px 9px #20294c06}
+.heading{display:flex;align-items:center;gap:9px}
+.heading svg{color:var(--accent)}
+h2{margin:0;font-size:17px;letter-spacing:-.025em}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:17px 0 19px;background:#f0f2f7;border-radius:10px}
+.mode{min-height:36px;padding:4px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:13px;font-weight:650}
+.mode[aria-pressed=true]{color:#333fb7;background:white;box-shadow:0 1px 4px #29345e22}
+.fields{display:grid;gap:12px}
+.two{grid-template-columns:1fr 1fr;gap:9px}
+.field{display:grid;min-width:0;gap:6px;font-size:12px;font-weight:700}
+.field input,.field select{width:100%;min-width:0;min-height:41px;padding:7px 8px;background:white;border:1px solid #d4d9e6;border-radius:8px;font-size:13px;font-weight:500}
+.field input::-webkit-calendar-picker-indicator{cursor:pointer}
+.zone{margin-top:12px}
+.error{margin:10px 0 0;color:#a22439;font-size:12px;line-height:1.45}
+.shortcuts{border-top:1px solid var(--line);margin-top:19px;padding-top:15px}
+.label{display:block;margin-bottom:8px;font-size:12px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip,.icon-copy{border:1px solid var(--line);border-radius:7px;background:white}
+.chip{padding:5px 9px;min-height:31px;font-size:12px}
+.chip:hover,.icon-copy:hover:not(:disabled){color:#333fb7;border-color:#b6bef7;background:var(--tint)}
+.unix{margin-top:17px;padding:10px 10px 10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f4f5fa;border-radius:10px}
+.unix small{display:block;margin-bottom:3px;color:var(--muted);font-size:11px}
+code{font:12px var(--mono);overflow-wrap:anywhere}
+.icon-copy{display:grid;place-items:center;width:34px;height:32px;color:var(--muted)}
+.icon-copy svg,.copy-main svg{width:15px;height:15px}
+.featured{margin:16px 0 17px;padding:15px;background:var(--tint);border:1px solid #dce1ff;border-radius:12px}
+.feature-top,.feature-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.feature-top label{font-size:12px;font-weight:650;color:#333fb7}
+#style{max-width:64%;padding:6px 7px;border:1px solid #d7dcf8;border-radius:7px;background:white;font-size:12px}
+.feature-preview{margin:8px 0 11px;font-size:clamp(18px,2.3vw,24px);font-weight:740;letter-spacing:-.035em;line-height:1.24;overflow-wrap:anywhere}
+.feature-bottom code{color:#2e3989}
+.copy-main{display:flex;align-items:center;gap:7px;min-height:37px;padding:6px 11px;border:0;border-radius:8px;background:var(--accent);color:white;font-size:12px;font-weight:700;white-space:nowrap}
+.copy-main:hover:not(:disabled){background:#333fb7}
+.format-head,.format-row{display:grid;grid-template-columns:minmax(116px,.84fr) minmax(0,1.55fr) minmax(125px,1fr) 34px;align-items:center;gap:8px}
+.format-head{padding:0 0 8px;color:var(--muted);font-size:11px;font-weight:700}
+.format-row{min-height:42px;padding:4px 0;border-top:1px solid #eceef4}
+.format-name{padding:5px 0;text-align:left;border:0;background:transparent;font-size:12px;font-weight:650}
+.format-name:hover,.format-name[aria-pressed=true]{color:#333fb7}
+.format-preview{font-size:12px;color:#384159;overflow-wrap:anywhere}
+.format-code{font-size:11px;color:var(--muted)}
+.output-note{margin:11px 0 0;color:var(--muted);font-size:11px;line-height:1.45}
+footer{display:flex;flex-wrap:wrap;gap:9px 17px;margin-top:17px;color:var(--muted);font-size:12px}
+kbd{padding:2px 4px;background:white;border:1px solid var(--line);border-radius:4px;font:10px var(--mono)}
+.toast{position:fixed;bottom:18px;left:50%;z-index:1;max-width:calc(100% - 24px);padding:9px 14px;transform:translateX(-50%);background:#222a47;color:white;border-radius:8px;text-align:center}
+.toast:empty{opacity:0;pointer-events:none}
+@media(max-width:970px){.format-head,.format-row{grid-template-columns:minmax(98px,.8fr) minmax(0,1.4fr) 34px}.format-code,.code-heading{display:none}}
+@media(max-width:735px){.bar,main{width:min(510px,calc(100% - 28px))}main{padding-top:29px}.intro{margin-bottom:20px}.workspace{grid-template-columns:minmax(0,1fr);gap:12px}.panel{padding:16px}}
+@media(max-width:375px){.bar-note{display:none}.two{grid-template-columns:minmax(0,1fr)}.feature-bottom{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4m9-4v4m-13 3h17"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6m-3-14-4 16"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5V4H6a2 2 0 0 0-2 2v10h1"/></symbol>
+</svg>
+<header><div class="bar"><div class="brand"><span class="brand-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#clock"/></svg></span>Timestamp Desk</div><span class="bar-note">Discord &amp; Unix</span></div></header>
+<main>
+  <h1>Discord timestamps</h1>
+  <p class="intro">Pick a date and time or paste a timestamp to see when it is.</p>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="input-title">
+      <div class="heading"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#calendar"/></svg><h2 id="input-title">Timestamp input</h2></div>
+      <div class="modes" role="group" aria-label="Input mode">
+        <button class="mode" id="pick-mode" aria-pressed="true">Pick date &amp; time</button>
+        <button class="mode" id="decode-mode" aria-pressed="false">Decode timestamp</button>
+      </div>
+      <div id="pick-fields" class="fields two">
+        <label class="field">Date<input id="date" type="date" max="9999-12-31" required></label>
+        <label class="field">Time<input id="time" type="time" step="1" required></label>
+      </div>
+      <div id="decode-fields" class="fields" hidden>
+        <label class="field">Unix or Discord timestamp<input id="decode" placeholder="1794502800 or &lt;t:1794502800:R&gt;" autocomplete="off" spellcheck="false"></label>
+        <label class="field">Unix units<select id="units"><option value="auto">Auto-detect</option><option value="s">Seconds</option><option value="ms">Milliseconds</option></select></label>
+      </div>
+      <label class="field zone">Time zone<select id="zone"><option id="local-zone" value="local">Local time</option><option value="utc">UTC</option></select></label>
+      <p class="error" id="error" role="status" hidden></p>
+      <div class="shortcuts">
+        <span class="label">Quick picks</span>
+        <div class="chips">
+          <button class="chip" data-preset="now">Now</button><button class="chip" data-preset="15">+15 min</button><button class="chip" data-preset="60">+1 hour</button><button class="chip" data-preset="tomorrow">Tomorrow</button><button class="chip" data-preset="week">Next week</button>
+        </div>
+      </div>
+      <div class="unix"><div><small>Unix time · seconds</small><code id="unix-code">—</code></div><button id="copy-unix" class="icon-copy" aria-label="Copy Unix seconds" title="Copy Unix seconds"></button></div>
+    </section>
+    <section class="panel" aria-labelledby="output-title">
+      <div class="heading"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#code"/></svg><h2 id="output-title">Discord output</h2></div>
+      <div class="featured">
+        <div class="feature-top"><label for="style">Preview format</label><select id="style"></select></div>
+        <p class="feature-preview" id="preview">—</p>
+        <div class="feature-bottom"><code id="discord-code">—</code><button class="copy-main" id="copy-discord">Copy for Discord</button></div>
+      </div>
+      <div class="format-head" aria-hidden="true"><span>Format</span><span>Preview</span><span class="code-heading">Discord code</span><span></span></div>
+      <div id="rows"></div>
+      <p class="output-note">Discord displays the time in each reader’s own time zone and locale.</p>
+    </section>
+  </div>
+  <footer>
+    <span><kbd>Alt</kbd> + <kbd>N</kbd> Now</span>
+    <span><kbd>Alt</kbd> + <kbd>D</kbd> Decode</span>
+    <span><kbd>Alt</kbd> + <kbd>C</kbd> Copy selected format</span>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+
+const formats = [
+  ['t', 'Short time', { timeStyle: 'short' }],
+  ['T', 'Time with seconds', { timeStyle: 'medium' }],
+  ['d', 'Short date', { dateStyle: 'short' }],
+  ['D', 'Long date', { dateStyle: 'long' }],
+  ['f', 'Date & time', { dateStyle: 'long', timeStyle: 'short' }],
+  ['F', 'Full date & time', { dateStyle: 'full', timeStyle: 'short' }],
+  ['s', 'Short date & time', { dateStyle: 'short', timeStyle: 'short' }],
+  ['S', 'Short date & seconds', { dateStyle: 'short', timeStyle: 'medium' }],
+  ['R', 'Relative time'],
+];
+const byId = (id) => document.getElementById(id);
+const dateInput = byId('date');
+const timeInput = byId('time');
+const decodeInput = byId('decode');
+const units = byId('units');
+const zone = byId('zone');
+const style = byId('style');
+const error = byId('error');
+const pickMode = byId('pick-mode');
+const decodeMode = byId('decode-mode');
+const copyUnix = byId('copy-unix');
+const copyDiscord = byId('copy-discord');
+const toast = byId('toast');
+const copyIcon = '<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#copy"/></svg>';
+const relative = new Intl.RelativeTimeFormat(undefined, { numeric: 'always' });
+const relativeUnits = [
+  ['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400],
+  ['hour', 3600], ['minute', 60], ['second', 1],
+];
+let isDecoding = false;
+let seconds = null;
+let pickedDate = null;
+let toastTimer;
+
+function parseTimestamp(value, unit) {
+  const input = value.trim().replace(/^\x60{1,3}([\s\S]*?)\x60{1,3}$/, '$1').trim();
+  const discord = /^<t:(-?\d+)(?::([tTdDfFsSR]))?>$/.exec(input);
+  if (discord) return { seconds: Number(discord[1]), format: discord[2] || 'f' };
+  if (!/^[+-]?\d+$/.test(input)) return null;
+  const number = Number(input);
+  if (!Number.isSafeInteger(number)) return null;
+  const milliseconds = unit === 'ms' || (unit === 'auto' && Math.abs(number) >= 1e12);
+  return { seconds: milliseconds ? Math.floor(number / 1000) : number };
+}
+
+function dateParts(date, utc) {
+  return utc
+    ? [date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate(), date.getUTCHours(), date.getUTCMinutes(), date.getUTCSeconds()]
+    : [date.getFullYear(), date.getMonth() + 1, date.getDate(), date.getHours(), date.getMinutes(), date.getSeconds()];
+}
+
+function setPicker(date) {
+  const [year, month, day, hour, minute, second] = dateParts(date, zone.value === 'utc');
+  const pad = (n) => String(n).padStart(2, '0');
+  dateInput.value = year >= 1 && year <= 9999
+    ? String(year).padStart(4, '0') + '-' + pad(month) + '-' + pad(day)
+    : '';
+  timeInput.value = [hour, minute, second].map(pad).join(':');
+}
+
+function readPicker() {
+  if (!dateInput.value || !timeInput.value || !dateInput.validity.valid || !timeInput.validity.valid) return null;
+  const utc = zone.value === 'utc';
+  const [year, month, day] = dateInput.value.split('-').map(Number);
+  const [hour, minute, second = 0] = timeInput.value.split(':').map(Number);
+  const date = new Date(0);
+  if (utc) {
+    date.setUTCFullYear(year, month - 1, day);
+    date.setUTCHours(hour, minute, second, 0);
+  } else {
+    date.setFullYear(year, month - 1, day);
+    date.setHours(hour, minute, second, 0);
+  }
+  const expected = [year, month, day, hour, minute, second];
+  return dateParts(date, utc).every((value, index) => value === expected[index]) ? date : null;
+}
+
+function formatRelative(timestamp, now = Date.now()) {
+  const delta = timestamp - Math.floor(now / 1000);
+  const [unit, size] = relativeUnits.find(([, step]) => Math.abs(delta) >= step) || relativeUnits.at(-1);
+  return relative.format(Math.trunc(delta / size), unit);
+}
+
+function discordCode(id) {
+  return seconds === null ? '' : '<t:' + seconds + ':' + id + '>';
+}
+
+const rows = formats.map(([id, label, options]) => {
+  style.add(new Option(label, id));
+  const row = document.createElement('div');
+  row.className = 'format-row';
+  row.innerHTML = '<button class="format-name"></button><span class="format-preview"></span><code class="format-code"></code><button class="icon-copy"></button>';
+  const [name, preview, code, copy] = row.children;
+  name.textContent = label;
+  name.addEventListener('click', () => {
+    style.value = id;
+    render();
+  });
+  copy.setAttribute('aria-label', 'Copy ' + label);
+  copy.title = 'Copy ' + label;
+  copy.innerHTML = copyIcon;
+  copy.addEventListener('click', () => copyText(discordCode(id)));
+  byId('rows').append(row);
+  return { id, options, name, preview, code, copy };
+});
+
+function render() {
+  const valid = seconds !== null;
+  const date = valid ? new Date(seconds * 1000) : null;
+  const timeZone = zone.value === 'utc' ? 'UTC' : undefined;
+  for (const row of rows) {
+    let preview = '—';
+    if (valid) {
+      preview = row.options
+        ? date.toLocaleString(undefined, { ...row.options, timeZone })
+        : formatRelative(seconds);
+    }
+    row.preview.textContent = preview;
+    row.code.textContent = valid ? discordCode(row.id) : '—';
+    row.name.setAttribute('aria-pressed', String(row.id === style.value));
+    row.copy.disabled = !valid;
+    if (row.id === style.value) {
+      byId('preview').textContent = preview;
+      byId('discord-code').textContent = row.code.textContent;
+    }
+  }
+  byId('unix-code').textContent = valid ? String(seconds) : '—';
+  copyDiscord.disabled = !valid;
+  copyUnix.disabled = !valid;
+}
+
+function update({ usePastedFormat = false, dateOverride = null } = {}) {
+  let message = '';
+  if (isDecoding) {
+    const parsed = parseTimestamp(decodeInput.value, units.value);
+    seconds = parsed && Number.isFinite(new Date(parsed.seconds * 1000).getTime()) ? parsed.seconds : null;
+    if (seconds === null && decodeInput.value.trim()) message = 'Enter Unix seconds or milliseconds, or a Discord tag like <t:1794502800:R>.';
+    if (seconds !== null && usePastedFormat && parsed.format) style.value = parsed.format;
+  } else {
+    pickedDate = dateOverride || readPicker();
+    seconds = pickedDate ? Math.floor(pickedDate.getTime() / 1000) : null;
+    if (!pickedDate) {
+      message = dateInput.value && timeInput.value && dateInput.validity.valid && timeInput.validity.valid
+        ? 'That local time is unavailable. Choose another time or use UTC.'
+        : 'Choose a valid date and time.';
+    }
+  }
+  error.textContent = message;
+  error.hidden = !message;
+  render();
+}
+
+function setMode(decode, { focus = false, dateOverride = null } = {}) {
+  if (!decode && isDecoding && seconds !== null && !dateOverride) {
+    const date = new Date(seconds * 1000);
+    setPicker(date);
+    if (dateInput.value) dateOverride = date;
+  }
+  isDecoding = decode;
+  pickMode.setAttribute('aria-pressed', String(!decode));
+  decodeMode.setAttribute('aria-pressed', String(decode));
+  byId('pick-fields').hidden = decode;
+  byId('decode-fields').hidden = !decode;
+  update({ dateOverride: dateOverride || (!decode && dateInput.value ? pickedDate : null) });
+  if (focus && decode) {
+    decodeInput.focus();
+    decodeInput.select();
+  }
+}
+
+function applyPreset(preset) {
+  const date = new Date();
+  if (preset === 'tomorrow' || preset === 'week') {
+    const days = preset === 'tomorrow' ? 1 : 7;
+    if (zone.value === 'utc') date.setUTCDate(date.getUTCDate() + days);
+    else date.setDate(date.getDate() + days);
+  } else if (preset !== 'now') {
+    date.setTime(date.getTime() + Number(preset) * 60000);
+  }
+  setPicker(date);
+  setMode(false, { dateOverride: date });
+}
+
+function announce(message) {
+  clearTimeout(toastTimer);
+  toast.textContent = message;
+  toastTimer = setTimeout(() => { toast.textContent = ''; }, 2400);
+}
+
+async function copyText(value) {
+  if (!value) return;
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch {
+    const previous = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = value;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+    document.body.append(field);
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { /* Clipboard access is unavailable. */ }
+    field.remove();
+    previous?.focus({ preventScroll: true });
+    if (!copied) {
+      const format = /^<t:-?\d+:([tTdDfFsSR])>$/.exec(value)?.[1];
+      if (format) {
+        style.value = format;
+        render();
+      }
+      const range = document.createRange();
+      range.selectNodeContents(byId(format ? 'discord-code' : 'unix-code'));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      announce('Code selected. Press Ctrl+C or Cmd+C to copy.');
+      return;
+    }
+  }
+  announce('Copied to clipboard');
+}
+
+const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+byId('local-zone').textContent = 'Local · ' + (localZone || 'device time');
+style.value = 'f';
+copyUnix.innerHTML = copyIcon;
+copyDiscord.insertAdjacentHTML('afterbegin', copyIcon);
+pickMode.addEventListener('click', () => setMode(false));
+decodeMode.addEventListener('click', () => setMode(true, { focus: true }));
+dateInput.addEventListener('input', () => update());
+timeInput.addEventListener('input', () => update());
+decodeInput.addEventListener('input', () => update({ usePastedFormat: true }));
+units.addEventListener('change', () => update());
+zone.addEventListener('change', () => {
+  if (!isDecoding && pickedDate) {
+    setPicker(pickedDate);
+    if (!dateInput.value) {
+      update();
+      return;
+    }
+  } else if (!isDecoding) {
+    update();
+    return;
+  }
+  render();
+});
+style.addEventListener('change', render);
+copyUnix.addEventListener('click', () => copyText(seconds === null ? '' : String(seconds)));
+copyDiscord.addEventListener('click', () => copyText(discordCode(style.value)));
+document.querySelectorAll('[data-preset]').forEach((button) => {
+  button.addEventListener('click', () => applyPreset(button.dataset.preset));
+});
+document.addEventListener('keydown', (event) => {
+  if (!event.altKey || event.ctrlKey || event.metaKey || event.repeat || event.defaultPrevented) return;
+  switch (event.code) {
+    case 'KeyN': applyPreset('now'); break;
+    case 'KeyD': setMode(true, { focus: true }); break;
+    case 'KeyC': copyText(discordCode(style.value)); break;
+    default: return;
+  }
+  event.preventDefault();
+});
+applyPreset('now');
+const relativeRow = rows.find((row) => row.id === 'R');
+setInterval(() => {
+  if (seconds === null) return;
+  const value = formatRelative(seconds);
+  relativeRow.preview.textContent = value;
+  if (style.value === 'R') byId('preview').textContent = value;
+}, 1000);
+</script>
+</body>
+</html>
