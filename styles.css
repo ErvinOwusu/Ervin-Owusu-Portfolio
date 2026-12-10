@@ -122,7 +122,14 @@ summary:hover { color: var(--text); }
 .experience div > p:not(.organization), .experience li { font-size: .95rem; }
 .experience ul { padding-left: 18px; margin: 0; color: var(--text-soft); }
 .experience li + li { margin-top: 5px; }
-.additional-work { border-top: 1px solid var(--border); padding-top: 22px; margin-top: 26px; font-size: .9rem; }
+.earlier-work .section-heading h2 { font-size: 1.1rem; }
+.earlier-work .section-heading p { font-size: .875rem; }
+.earlier-work .experience { padding-top: 12px; }
+.earlier-work .experience + .experience { margin-top: 12px; }
+.earlier-work .experience h3 { font-size: .95rem; font-weight: 500; }
+.earlier-work .experience-date { font-size: .8rem; }
+.earlier-work .organization { margin-bottom: 4px; font-size: .825rem; }
+.earlier-work .experience div > p:not(.organization) { font-size: .875rem; }
 .skills { margin-top: 18px; }
 .skills > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 22px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: .9rem; }
 .skills dt { color: var(--text-faint); }
